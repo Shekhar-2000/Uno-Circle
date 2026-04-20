@@ -16,7 +16,7 @@ export default function LoginPage() {
   useEffect(() => {
     if (isAuthenticated()) {
       const isStaff = isStaffUser();
-      router.replace(isStaff ? "/admin" : "/portal");
+      router.replace(isStaff ? "/hub" : "/portal");
     }
   }, [router]);
 
@@ -35,7 +35,7 @@ export default function LoginPage() {
 
     if (result.success) {
       const isStaff = isStaffUser();
-      router.push(isStaff ? "/admin" : "/portal");
+      router.push(isStaff ? "/hub" : "/portal");
     } else {
       setError(result.error || "Login failed.");
     }

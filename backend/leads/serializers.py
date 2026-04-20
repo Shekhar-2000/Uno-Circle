@@ -53,6 +53,7 @@ class LeadSerializer(serializers.ModelSerializer):
     """Full serializer — used by admin/dashboard."""
     budget_display = serializers.CharField(source='get_budget_display', read_only=True)
     project_type_display = serializers.CharField(source='get_project_type_display', read_only=True)
+    property_category_display = serializers.CharField(source='get_property_category_display', read_only=True)
     lead_source_display = serializers.CharField(source='get_lead_source_display', read_only=True)
     status_display = serializers.CharField(source='get_status_display', read_only=True)
     value_drop_channel_display = serializers.CharField(source='get_value_drop_channel_display', read_only=True)
@@ -83,7 +84,7 @@ class LeadCreateSerializer(serializers.ModelSerializer):
         model = Lead
         fields = [
             'name', 'email', 'phone',
-            'budget', 'project_type', 'lead_source',
+            'budget', 'project_type', 'property_category', 'lead_source',
         ]
 
     def validate_phone(self, value):
@@ -120,7 +121,7 @@ class LeadWebhookSerializer(serializers.ModelSerializer):
         model = Lead
         fields = [
             'name', 'full_name', 'email', 'phone',
-            'budget', 'project_type', 'lead_source', 'notes',
+            'budget', 'project_type', 'property_category', 'lead_source', 'notes',
         ]
 
     def validate(self, attrs):

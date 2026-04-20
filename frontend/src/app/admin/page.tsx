@@ -24,6 +24,8 @@ interface Lead {
   budget_display: string;
   project_type: string;
   project_type_display: string;
+  property_category: string;
+  property_category_display: string;
   lead_source: string;
   lead_source_display: string;
   status: string;
@@ -942,6 +944,12 @@ function LeadDrawer({
               <span>Project Type</span>
               <strong>{lead.project_type_display}</strong>
             </div>
+            {lead.property_category && (
+              <div className={styles.drawerField}>
+                <span>Property</span>
+                <strong>{lead.property_category_display}</strong>
+              </div>
+            )}
             <div className={styles.drawerField}>
               <span>Budget</span>
               <strong>{lead.budget_display}</strong>

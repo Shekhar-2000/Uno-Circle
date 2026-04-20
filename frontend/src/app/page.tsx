@@ -4,6 +4,19 @@ import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import styles from "./page.module.css";
 
+const PROPERTY_CATEGORY_OPTIONS = [
+  { value: "", label: "What are you looking for?" },
+  { value: "FLAT", label: "Flat / Apartment" },
+  { value: "PLOT", label: "Plot / Land" },
+  { value: "HOUSE", label: "Independent House" },
+  { value: "VILLA", label: "Villa" },
+  { value: "BUNGALOW", label: "Bungalow" },
+  { value: "PENTHOUSE", label: "Penthouse" },
+  { value: "OFFICE", label: "Commercial Office" },
+  { value: "SHOP", label: "Shop / Showroom" },
+  { value: "OTHER", label: "Other" },
+];
+
 const BUDGET_OPTIONS = [
   { value: "", label: "Select your budget range" },
   { value: "UNDER_50L", label: "Under ₹50 Lakhs" },
@@ -28,6 +41,7 @@ interface FormData {
   phone: string;
   budget: string;
   project_type: "RESIDENTIAL" | "COMMERCIAL";
+  property_category: string;
   lead_source: string;
 }
 
@@ -48,6 +62,7 @@ export default function LeadCapturePage() {
     phone: "",
     budget: "",
     project_type: "RESIDENTIAL",
+    property_category: "",
     lead_source: "WEBSITE",
   });
   const [errors, setErrors] = useState<FormErrors>({});
@@ -321,6 +336,28 @@ export default function LeadCapturePage() {
                       </label>
                     </div>
                   ))}
+                </div>
+              </div>
+
+              {/* Property Category */}
+              <div className="form-group">
+                <label htmlFor="property_category" className="form-label">
+                  Property Type
+                </label>
+                <div className="select-wrapper">
+                  <select
+                    id="property_category"
+                    name="property_category"
+                    className="form-select"
+                    value={formData.property_category}
+                    onChange={handleChange}
+                  >
+                    {PROPERTY_CATEGORY_OPTIONS.map((opt) => (
+                      <option key={opt.value} value={opt.value} disabled={!opt.value}>
+                        {opt.label}
+                      </option>
+                    ))}
+                  </select>
                 </div>
               </div>
 

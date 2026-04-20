@@ -263,6 +263,94 @@ def dashboard_stats(request):
     })
 
 
+# ─── Admin: Analytics Data ────────────────────────────────────────────────────
+
+@api_view(['GET'])
+@permission_classes([IsAuthenticated])
+def analytics_data(_request):
+    """
+    GET /api/leads/analytics/
+    Returns all chart data for the analytics dashboard in a single call.
+    """
+    from datetime import timedelta
+    from django.db.models import Count
+    from django.db.models.functions import TruncMonth
+
+    # Pipeline by status
+    by_status = [
+        {'status': label, 'count': Lead.objects.filter(status=code).count()}
+        for code, label in Lead.Status.choices
+    ]
+
+    # By source
+    by_source = [
+        {'source': label, 'count': Lead.objects.filter(lead_source=code).count()}
+        for code, label in Lead.LeadSource.choices
+        if Lead.objects.filter(lead_source=code).exists()
+    ]
+
+    # By budget
+    by_budget = [
+        {'budget': label, 'count': Lead.objects.filter(budget=code).count()}
+        for code, label in Lead.Budget.choices
+        if Lead.objects.filter(budget=code).exists()
+    ]
+
+    # By property category
+    by_property = [
+        {'category': label, 'count': Lead.objects.filter(property_category=code).count()}
+        for code, label in Lead.PropertyCategory.choices
+        if Lead.objects.filter(property_category=code).exists()
+    ]
+
+    # Monthly volume — last 6 months
+    six_months_ago = timezone.now() - timedelta(days=180)
+    monthly = (
+        Lead.objects
+        .filter(created_at__gte=six_months_ago)
+        .annotate(month=TruncMonth('created_at'))
+        .values('month')
+        .annotate(count=Count('id'))
+        .order_by('month')
+    )
+    monthly_trend = [
+        {'month': entry['month'].strftime('%b %Y'), 'leads': entry['count']}
+        for entry in monthly
+    ]
+
+    # Summary stats
+    total = Lead.objects.count()
+    won = Lead.objects.filter(status='WON').count()
+    lost = Lead.objects.filter(status='LOST').count()
+    closed = won + lost
+    win_rate = round((won / closed) * 100, 1) if closed > 0 else 0
+
+    # Project financials
+    from projects.models import Project, PaymentMilestone
+    from django.db.models import Sum as DSum
+    total_project_value = Project.objects.aggregate(t=DSum('total_value'))['t'] or 0
+    total_paid = PaymentMilestone.objects.filter(status='PAID').aggregate(t=DSum('amount'))['t'] or 0
+    total_pending = PaymentMilestone.objects.filter(status__in=['PENDING', 'OVERDUE']).aggregate(t=DSum('amount'))['t'] or 0
+
+    return Response({
+        'summary': {
+            'total_leads': total,
+            'won': won,
+            'lost': lost,
+            'win_rate': win_rate,
+            'active_projects': Project.objects.filter(status='ACTIVE').count(),
+            'total_project_value': float(total_project_value),
+            'total_paid': float(total_paid),
+            'total_pending': float(total_pending),
+        },
+        'by_status': by_status,
+        'by_source': by_source,
+        'by_budget': by_budget,
+        'by_property': by_property,
+        'monthly_trend': monthly_trend,
+    })
+
+
 # ─── Admin: Team Members ──────────────────────────────────────────────────────
 
 @api_view(['GET'])

@@ -70,6 +70,17 @@ class Lead(models.Model):
         CR3_5CR = '3CR_5CR', '₹3Cr – ₹5Cr'
         ABOVE_5CR = 'ABOVE_5CR', 'Above ₹5Cr'
 
+    class PropertyCategory(models.TextChoices):
+        FLAT        = 'FLAT',        'Flat / Apartment'
+        PLOT        = 'PLOT',        'Plot / Land'
+        HOUSE       = 'HOUSE',       'Independent House'
+        VILLA       = 'VILLA',       'Villa'
+        BUNGALOW    = 'BUNGALOW',    'Bungalow'
+        PENTHOUSE   = 'PENTHOUSE',   'Penthouse'
+        OFFICE      = 'OFFICE',      'Commercial Office'
+        SHOP        = 'SHOP',        'Shop / Showroom'
+        OTHER       = 'OTHER',       'Other'
+
     class ValueDropChannel(models.TextChoices):
         NONE = 'NONE', 'None'
         EMAIL = 'EMAIL', 'Email'
@@ -90,6 +101,13 @@ class Lead(models.Model):
     )
     status = models.CharField(
         max_length=20, choices=Status.choices, default=Status.NEW
+    )
+
+    property_category = models.CharField(
+        max_length=20,
+        choices=PropertyCategory.choices,
+        blank=True,
+        default='',
     )
 
     # Assignment
