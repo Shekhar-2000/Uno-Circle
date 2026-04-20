@@ -1,0 +1,602 @@
+/* ─── Dashboard Layout ────────────────────────────────────────────────────── */
+.dashboard {
+  min-height: 100vh;
+  background: var(--color-surface);
+}
+
+.dashboardInner {
+  max-width: 1520px;
+  margin: 0 auto;
+  padding: 88px 32px 60px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+/* ─── Header ─────────────────────────────────────────────────────────────── */
+.dashHeader {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding-bottom: 4px;
+}
+
+.dashTitle {
+  font-family: var(--font-display);
+  font-size: 2.2rem;
+  font-weight: 300;
+  color: var(--color-text-primary);
+  margin: 8px 0 0;
+}
+
+.navRight {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+/* ─── Stats Grid ──────────────────────────────────────────────────────────── */
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 16px;
+}
+
+/* ─── Filters ─────────────────────────────────────────────────────────────── */
+.filtersBar {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.searchInput {
+  flex: 1;
+  min-width: 200px;
+}
+
+/* ─── Table ───────────────────────────────────────────────────────────────── */
+.tableWrapper {
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  overflow-x: auto;
+}
+
+.tableRow {
+  cursor: default;
+  transition: background var(--transition-fast);
+}
+
+.leadNameBtn {
+  background: none;
+  border: none;
+  color: var(--color-text-primary);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  padding: 0;
+  text-align: left;
+  transition: color var(--transition-fast);
+}
+
+.leadNameBtn:hover {
+  color: var(--color-accent);
+}
+
+.contactCell {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 13px;
+}
+
+.emailText {
+  color: var(--color-text-muted);
+  font-size: 11px;
+}
+
+.statusSelect,
+.assigneeSelect {
+  padding: 6px 28px 6px 10px !important;
+  font-size: 12px !important;
+  min-width: 120px;
+}
+
+.actionBtns {
+  display: flex;
+  gap: 6px;
+}
+
+/* ─── Value Drop Badge ────────────────────────────────────────────────────── */
+.valueDropSent {
+  color: var(--color-success);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.valueDropPending {
+  color: var(--color-text-muted);
+  font-size: 12px;
+}
+
+.valueDropInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.valueDropDate {
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+
+/* ─── Follow-up Badge (Table) ─────────────────────────────────────────────── */
+.followupBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 8px;
+  border-radius: var(--radius-full);
+  background: rgba(245, 158, 11, 0.10);
+  color: #d97706;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.followupNone {
+  color: var(--color-text-muted);
+  font-size: 13px;
+}
+
+/* ─── States ──────────────────────────────────────────────────────────────── */
+.loadingState,
+.emptyState,
+.errorState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 80px 24px;
+  text-align: center;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  color: var(--color-text-muted);
+}
+
+.emptyIcon {
+  font-size: 3rem;
+  color: var(--color-border);
+}
+
+.emptyText {
+  font-size: 15px;
+  color: var(--color-text-muted);
+}
+
+/* ─── Drawer ──────────────────────────────────────────────────────────────── */
+.drawerOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(4px);
+  z-index: 200;
+  animation: fadeIn 0.2s ease both;
+}
+
+.drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 480px;
+  max-width: 100vw;
+  background: var(--color-bg);
+  border-left: 1px solid var(--color-border-accent);
+  z-index: 201;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: slideInRight 0.3s ease both;
+}
+
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.drawerHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 28px 28px 20px;
+  border-bottom: 1px solid var(--color-border);
+  background: linear-gradient(135deg, var(--color-bg) 0%, rgba(51, 51, 51, 0.02) 100%);
+}
+
+.drawerName {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 300;
+  color: var(--color-text-primary);
+  margin: 0 0 8px;
+}
+
+.drawerClose {
+  background: none;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  cursor: pointer;
+  color: var(--color-text-muted);
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition-fast);
+  flex-shrink: 0;
+}
+
+.drawerClose:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.drawerBody {
+  flex: 1;
+  overflow-y: auto;
+  padding: 24px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.drawerSection {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.drawerSection:last-child {
+  border-bottom: none;
+}
+
+.drawerSectionTitle {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  margin: 0;
+}
+
+.drawerField {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+}
+
+.drawerField span {
+  color: var(--color-text-muted);
+  font-size: 12px;
+}
+
+.drawerField strong {
+  color: var(--color-text-primary);
+  font-weight: 500;
+}
+
+/* ─── Section Header with Action ──────────────────────────────────────────── */
+.sectionHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* ─── Follow-up Form ──────────────────────────────────────────────────────── */
+.followupForm {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  animation: fadeInUp 0.3s ease;
+}
+
+.followupDateInput {
+  font-size: 13px !important;
+  padding: 10px 14px !important;
+  color-scheme: light;
+}
+
+.followupNoteInput {
+  font-size: 13px !important;
+  padding: 10px 14px !important;
+  resize: vertical;
+  min-height: 48px;
+}
+
+/* ─── Follow-up List ──────────────────────────────────────────────────────── */
+.followupLoading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--color-text-muted);
+  padding: 8px 0;
+}
+
+.followupEmpty {
+  font-size: 13px;
+  color: var(--color-text-muted);
+  padding: 4px 0;
+  margin: 0;
+}
+
+.followupList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.followupItem {
+  padding: 12px 14px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  transition: border-color var(--transition-fast);
+}
+
+.followupItem:hover {
+  border-color: rgba(51, 51, 51, 0.2);
+}
+
+.followupCompleted {
+  opacity: 0.5;
+}
+
+.followupOverdue {
+  border-color: rgba(239, 68, 68, 0.3) !important;
+}
+
+.followupItemHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4px;
+}
+
+.followupDate {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-text-primary);
+}
+
+.followupCompleteBtn {
+  background: none;
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  border-radius: var(--radius-sm);
+  padding: 3px 10px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--color-success);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.followupCompleteBtn:hover {
+  background: rgba(16, 185, 129, 0.06);
+  border-color: var(--color-success);
+}
+
+.followupNote {
+  font-size: 13px;
+  color: var(--color-text-secondary);
+  line-height: 1.5;
+  margin: 4px 0 2px;
+}
+
+.followupCreatedBy {
+  font-size: 11px;
+  color: var(--color-text-muted);
+  font-style: italic;
+}
+
+/* ─── Responsive ──────────────────────────────────────────────────────────── */
+@media (max-width: 1280px) {
+  .statsGrid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 1024px) {
+  .statsGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .dashboardInner {
+    padding: 80px 16px 40px;
+  }
+
+  .statsGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .filtersBar {
+    flex-direction: column;
+  }
+
+  .searchInput {
+    width: 100%;
+  }
+
+  .drawer {
+    width: 100vw;
+  }
+}
+/* ─── Tabs ────────────────────────────────────────────────────────────────── */
+.tabHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.tabs {
+  display: flex;
+  background: rgba(0, 0, 0, 0.03);
+  padding: 4px;
+  border-radius: var(--radius-full);
+  gap: 4px;
+}
+
+.tabBtn {
+  background: none;
+  border: none;
+  padding: 8px 24px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.activeTab {
+  background: white;
+  color: var(--color-text-primary);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.totalPaid {
+  color: #059669;
+  font-weight: 600;
+}
+
+/* ─── Projects: Admin Docs & Finance ────────────────────────────────────────── */
+.adminDocList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.adminDocItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px;
+  background: #fafafa;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+}
+
+.adminDocItem:hover {
+  border-color: #eee;
+}
+
+.docMeta {
+  display: block;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--color-text-muted);
+  margin-top: 4px;
+}
+
+.financeGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.financeCard {
+  background: #fcfcfc;
+  padding: 20px;
+  border-radius: var(--radius-sm);
+  border: 1px solid #f0f0f0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.financeCard span {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--color-text-muted);
+}
+
+.financeCard strong {
+  font-size: 1.5rem;
+  font-family: var(--font-display);
+  font-weight: 300;
+}
+
+.emptyText {
+  text-align: center;
+  padding: 20px;
+  color: var(--color-text-muted);
+  font-size: 14px;
+}
+
+/* ─── Invitation Box ───────────────────────────────────────────────────────── */
+.invitationBox {
+  background: #fdfaf3;
+  border: 1px solid #faecc5;
+  border-radius: var(--radius-sm);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.invitationText {
+  font-size: 13px;
+  color: #856404;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.invitationLinkGroup {
+  display: flex;
+  gap: 8px;
+}
+
+.invitationLinkInput {
+  flex: 1;
+  background: white;
+  border: 1px solid #faecc5;
+  border-radius: var(--radius-sm);
+  padding: 8px 12px;
+  font-size: 12px;
+  font-family: monospace;
+  color: var(--color-text-secondary);
+  outline: none;
+}
+
+.invitationLinkInput:focus {
+  border-color: var(--color-accent);
+}
