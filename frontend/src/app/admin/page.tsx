@@ -310,6 +310,9 @@ export default function AdminDashboard() {
             Uno <span>Suite</span>
           </a>
           <div className={styles.navRight}>
+            <a href="/analytics" className="btn btn-outline btn-sm">
+              Analytics
+            </a>
             <a
               href="http://localhost:8000/admin"
               target="_blank"

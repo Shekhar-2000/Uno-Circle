@@ -2,7 +2,7 @@
 
 import { useEffect, useState, useCallback } from "react";
 import { useRouter } from "next/navigation";
-import { fetchWithAuth, isAuthenticated, isStaffUser, logout } from "@/lib/api";
+import { apiGet, isAuthenticated, isStaffUser, logout } from "@/lib/api";
 import styles from "./page.module.css";
 import {
   BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer,
@@ -61,15 +61,24 @@ export default function AnalyticsPage() {
   const router = useRouter();
   const [data, setData] = useState<AnalyticsData | null>(null);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
   const [lastUpdated, setLastUpdated] = useState<Date | null>(null);
 
   const fetchData = useCallback(async () => {
-    const res = await fetchWithAuth("/api/leads/analytics/");
-    if (res.ok) {
-      setData(await res.json());
-      setLastUpdated(new Date());
+    try {
+      const res = await apiGet("/api/leads/analytics/");
+      if (res.ok) {
+        setData(await res.json());
+        setLastUpdated(new Date());
+        setError(null);
+      } else {
+        setError(`Server error: ${res.status}`);
+      }
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "Failed to load analytics.");
+    } finally {
+      setLoading(false);
     }
-    setLoading(false);
   }, []);
 
   useEffect(() => {
@@ -83,6 +92,13 @@ export default function AnalyticsPage() {
     <div className={styles.loadingScreen}>
       <div className={styles.loadingSpinner} />
       <p>Loading analytics…</p>
+    </div>
+  );
+
+  if (error) return (
+    <div className={styles.loadingScreen}>
+      <p style={{ color: "var(--color-error)" }}>⚠ {error}</p>
+      <button className={styles.refreshBtn} onClick={fetchData} style={{ marginTop: 12 }}>Retry</button>
     </div>
   );
 
