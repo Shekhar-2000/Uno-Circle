@@ -1,5 +1,5 @@
 """
-WhatsApp Cloud API Service — Uno Suite CRM
+WhatsApp Cloud API Service — Uno Circle CRM
 Sends template messages via Meta's WhatsApp Business Cloud API.
 """
 import re
@@ -124,6 +124,31 @@ def send_value_drop_whatsapp(lead) -> bool:
 
     template_name = getattr(
         settings, 'WHATSAPP_VALUE_DROP_TEMPLATE', 'studio_uno_welcome'
+    )
+
+    # Template body parameters — adjust based on your approved template
+    # Assumes template has {{1}} = lead name
+    body_params = [
+        {'type': 'text', 'text': lead.name},
+    ]
+
+    return send_whatsapp_template(
+        phone=lead.phone,
+        template_name=template_name,
+        body_parameters=body_params,
+    )
+
+
+def send_followup_whatsapp(lead) -> bool:
+    """
+    Sends a follow-up message via WhatsApp template.
+    Uses the template configured in WHATSAPP_FOLLOWUP_TEMPLATE.
+    """
+    if not lead.phone:
+        return False
+
+    template_name = getattr(
+        settings, 'WHATSAPP_FOLLOWUP_TEMPLATE', 'studio_uno_followup'
     )
 
     # Template body parameters — adjust based on your approved template

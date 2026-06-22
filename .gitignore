@@ -46,3 +46,8 @@ desktop.ini
 
 # Test artifacts
 test_email.py
+
+# Temp / Local tools
+scratch/
+.claude/
+

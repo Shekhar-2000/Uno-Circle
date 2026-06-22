@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Uno Suite CRM Dashboard</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&amp;family=Inter:wght@400;500;600&amp;family=EB+Garamond:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<!-- Icons -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-container": "#323333",
+                    "inverse-on-surface": "#f4f0ef",
+                    "on-primary-container": "#9c9b9b",
+                    "primary": "#1e1e1e",
+                    "surface-container-lowest": "#ffffff",
+                    "on-tertiary-fixed": "#1a1c1c",
+                    "on-primary-fixed-variant": "#474747",
+                    "on-secondary-fixed-variant": "#464747",
+                    "tertiary-fixed": "#e3e2e2",
+                    "on-surface": "#1c1b1b",
+                    "on-background": "#1c1b1b",
+                    "on-surface-variant": "#444748",
+                    "surface-tint": "#5f5e5e",
+                    "surface-container-high": "#ebe7e7",
+                    "on-error-container": "#93000a",
+                    "surface-container-low": "#f7f3f2",
+                    "tertiary-fixed-dim": "#c7c6c6",
+                    "primary-fixed-dim": "#c8c6c6",
+                    "on-success": "#ffffff",
+                    "surface-container": "#f1edec",
+                    "surface-variant": "#e5e2e1",
+                    "on-primary-fixed": "#1b1c1c",
+                    "surface-bright": "#fdf8f8",
+                    "surface-container-highest": "#e5e2e1",
+                    "secondary-container": "#e1dfdf",
+                    "primary-container": "#333333",
+                    "secondary-fixed-dim": "#c7c6c6",
+                    "background": "#fdf8f8",
+                    "secondary": "#5e5e5e",
+                    "inverse-primary": "#c8c6c6",
+                    "error-container": "#ffdad6",
+                    "on-primary": "#ffffff",
+                    "surface": "#fdf8f8",
+                    "on-error": "#ffffff",
+                    "on-secondary-container": "#626262",
+                    "tertiary": "#1d1e1e",
+                    "outline-variant": "#c4c7c7",
+                    "warning": "#f59e0b",
+                    "on-tertiary-fixed-variant": "#464747",
+                    "surface-subtle": "#f9f9f9",
+                    "on-secondary": "#ffffff",
+                    "surface-dim": "#ddd9d8",
+                    "secondary-fixed": "#e4e2e2",
+                    "inverse-surface": "#313030",
+                    "primary-fixed": "#e4e2e1",
+                    "error": "#ef4444",
+                    "on-tertiary-container": "#9b9b9b",
+                    "outline": "#e0e0e0",
+                    "on-secondary-fixed": "#1b1c1c",
+                    "on-tertiary": "#ffffff",
+                    "success": "#10b981"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "container-padding": "24px",
+                    "unit": "4px",
+                    "gutter": "16px",
+                    "section-gap": "48px"
+            },
+            "fontFamily": {
+                    "label-caps": ["Inter"],
+                    "display-xl": ["Cormorant Garamond"],
+                    "headline-sm": ["EB Garamond"],
+                    "body-md": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "headline-md": ["Cormorant Garamond"],
+                    "display-lg": ["Cormorant Garamond"],
+                    "display-lg-mobile": ["EB Garamond"]
+            },
+            "fontSize": {
+                    "label-caps": ["10px", { "lineHeight": "1.2", "letterSpacing": "0.4em", "fontWeight": "600" }],
+                    "display-xl": ["88px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "300" }],
+                    "headline-sm": ["24px", { "lineHeight": "1.4", "fontWeight": "500" }],
+                    "body-md": ["14px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                    "body-lg": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                    "headline-md": ["40px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                    "display-lg": ["48px", { "lineHeight": "1.2", "fontWeight": "300" }],
+                    "display-lg-mobile": ["32px", { "lineHeight": "1.2", "fontWeight": "300" }]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .frosted-glass {
+            backdrop-filter: blur(12px);
+        }
+        body {
+            background-color: #fdf8f8;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body-md text-on-surface">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 dark:bg-primary/80 backdrop-blur-md border-b border-outline-variant dark:border-tertiary-container">
+<div class="flex justify-between items-center h-16 px-container-padding max-w-[1440px] mx-auto">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined cursor-pointer active:opacity-70 transition-opacity text-primary dark:text-on-primary-fixed" data-icon="grid_view">grid_view</span>
+<h1 class="font-display-lg text-display-lg-mobile text-primary dark:text-on-primary-fixed tracking-tight">Uno Suite</h1>
+</div>
+<nav class="hidden md:flex items-center gap-8 h-full">
+<a class="flex items-center h-full text-primary dark:text-on-primary-fixed border-b-2 border-primary cursor-pointer transition-opacity" href="#">Studio</a>
+<a class="flex items-center h-full text-secondary dark:text-on-secondary-container hover:text-primary dark:hover:text-on-primary-fixed transition-colors duration-200 cursor-pointer" href="#">Projects</a>
+<a class="flex items-center h-full text-secondary dark:text-on-secondary-container hover:text-primary dark:hover:text-on-primary-fixed transition-colors duration-200 cursor-pointer" href="#">Clients</a>
+<a class="flex items-center h-full text-secondary dark:text-on-secondary-container hover:text-primary dark:hover:text-on-primary-fixed transition-colors duration-200 cursor-pointer" href="#">Finances</a>
+</nav>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined cursor-pointer active:opacity-70 transition-opacity text-primary dark:text-on-primary-fixed" data-icon="refresh">refresh</span>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="pt-32 pb-24 px-container-padding max-w-[1440px] mx-auto min-h-screen">
+<!-- Header Section -->
+<section class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-section-gap">
+<div class="space-y-2">
+<h2 class="font-display-lg text-display-lg text-primary">CRM Dashboard</h2>
+<p class="font-body-lg text-body-lg text-secondary">Lead Management</p>
+</div>
+<button class="flex items-center gap-2 px-6 py-3 border border-outline hover:border-primary transition-colors duration-200 active:scale-95">
+<span class="material-symbols-outlined text-[20px]" data-icon="refresh">refresh</span>
+<span class="font-label-caps text-label-caps uppercase tracking-widest">Refresh</span>
+</button>
+</section>
+<!-- Stats Bento Grid -->
+<section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter">
+<!-- Total Leads -->
+<div class="bg-surface border border-outline p-6 rounded-[12px] shadow-[0_4px_16px_rgba(0,0,0,0.06)] hover:border-primary transition-all duration-200 group">
+<div class="flex justify-between items-start mb-4">
+<span class="font-label-caps text-label-caps text-secondary uppercase">Total Leads</span>
+<span class="material-symbols-outlined text-secondary opacity-40 group-hover:opacity-100 transition-opacity" data-icon="trending_up">trending_up</span>
+</div>
+<div class="font-display-lg text-[56px] text-primary">245</div>
+<div class="mt-4 pt-4 border-t border-outline-variant flex items-center gap-2 text-[12px] font-body-md text-secondary">
+<span class="w-2 h-2 rounded-full bg-primary"></span> Lifetime growth focus
+                </div>
+</div>
+<!-- New Today -->
+<div class="bg-surface border border-outline p-6 rounded-[12px] shadow-[0_4px_16px_rgba(0,0,0,0.06)] hover:border-primary transition-all duration-200 group">
+<div class="flex justify-between items-start mb-4">
+<span class="font-label-caps text-label-caps text-secondary uppercase">New Today</span>
+<span class="material-symbols-outlined text-secondary opacity-40 group-hover:opacity-100 transition-opacity" data-icon="fiber_new">fiber_new</span>
+</div>
+<div class="font-display-lg text-[56px] text-[#2563eb]">12</div>
+<div class="mt-4 pt-4 border-t border-outline-variant flex items-center gap-2 text-[12px] font-body-md text-secondary">
+<span class="text-[#2563eb]">+4%</span> from average daily
+                </div>
+</div>
+<!-- Value Drops Sent -->
+<div class="bg-surface border border-outline p-6 rounded-[12px] shadow-[0_4px_16px_rgba(0,0,0,0.06)] hover:border-primary transition-all duration-200 group">
+<div class="flex justify-between items-start mb-4">
+<span class="font-label-caps text-label-caps text-secondary uppercase">Value Drops Sent</span>
+<span class="material-symbols-outlined text-secondary opacity-40 group-hover:opacity-100 transition-opacity" data-icon="send">send</span>
+</div>
+<div class="font-display-lg text-[56px] text-success">180</div>
+<div class="mt-4 pt-4 border-t border-outline-variant flex items-center gap-2 text-[12px] font-body-md text-secondary">
+<span class="text-success font-bold">73%</span> conversion velocity
+                </div>
+</div>
+<!-- Win Rate -->
+<div class="bg-surface border border-outline p-6 rounded-[12px] shadow-[0_4px_16px_rgba(0,0,0,0.06)] hover:border-primary transition-all duration-200 group">
+<div class="flex justify-between items-start mb-4">
+<span class="font-label-caps text-label-caps text-secondary uppercase">Win Rate</span>
+<span class="material-symbols-outlined text-secondary opacity-40 group-hover:opacity-100 transition-opacity" data-icon="star">star</span>
+</div>
+<div class="font-display-lg text-[56px] text-[#7c3aed]">68%</div>
+<div class="mt-4 pt-4 border-t border-outline-variant flex items-center gap-2 text-[12px] font-body-md text-secondary">
+                    Top decile performance
+                </div>
+</div>
+<!-- Overdue Follow-ups -->
+<div class="bg-surface border border-outline p-6 rounded-[12px] shadow-[0_4px_16px_rgba(0,0,0,0.06)] hover:border-primary transition-all duration-200 group">
+<div class="flex justify-between items-start mb-4">
+<span class="font-label-caps text-label-caps text-secondary uppercase">Overdue Follow-ups</span>
+<span class="material-symbols-outlined text-secondary opacity-40 group-hover:opacity-100 transition-opacity" data-icon="check_circle">check_circle</span>
+</div>
+<div class="font-display-lg text-[56px] text-success">0</div>
+<div class="mt-4 pt-4 border-t border-outline-variant flex items-center gap-2 text-[12px] font-body-md text-secondary">
+                    Inbox zero achieved
+                </div>
+</div>
+<!-- Follow-ups Today -->
+<div class="bg-surface border border-outline p-6 rounded-[12px] shadow-[0_4px_16px_rgba(0,0,0,0.06)] hover:border-primary transition-all duration-200 group">
+<div class="flex justify-between items-start mb-4">
+<span class="font-label-caps text-label-caps text-secondary uppercase">Follow-ups Today</span>
+<span class="material-symbols-outlined text-secondary opacity-40 group-hover:opacity-100 transition-opacity" data-icon="event">event</span>
+</div>
+<div class="font-display-lg text-[56px] text-warning">5</div>
+<div class="mt-4 pt-4 border-t border-outline-variant flex items-center gap-2 text-[12px] font-body-md text-secondary">
+                    Next due in 2 hours
+                </div>
+</div>
+</section>
+<!-- Visual Highlight Section -->
+<section class="mt-section-gap grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<div class="relative overflow-hidden group rounded-[12px] border border-outline min-h-[400px]">
+<img alt="Modern Office" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A sophisticated, high-end architectural office featuring clean white lines, minimalist designer furniture, and floor-to-ceiling windows overlooking a serene city park. The lighting is diffused and soft, emphasizing a professional and luxurious atmosphere. The color palette is strictly neutral with greys, whites, and dark wood accents. The mood is calm, orderly, and highly productive." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBi9lZtbtRsggZmEvvfoNeOk6seNhEhdnLK4NolmuKSQMKxead07rtIoa8h9tTCxZte50R3dQ4xe-4-U00cbVrEnTBaDAndDBXenNDw_WLF7qvirAkFdjv2lV2Tvs2k9KNBNfu2t1dPgcXp4Gm_UrLt8ruYcTI6GohZozM7fCq0p3i0cYHOQHByFVEaOEz8WDCqXsmMHwBY3y0EGkmT_CZ4mzM6gV6h843eXhBc3Whmga185pcUccKMqVjjdAK_9QoAgt7doF-HdGrV"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/60 to-transparent"></div>
+<div class="absolute bottom-0 left-0 p-8">
+<span class="font-label-caps text-label-caps text-on-primary opacity-80 mb-2 block">QUARTERLY INSIGHT</span>
+<h3 class="font-headline-md text-headline-md text-on-primary mb-4">Design Logic &amp; Market Resonance</h3>
+<p class="font-body-md text-on-primary/70 max-w-sm">How your current project pipeline aligns with premium market trends in sustainable luxury design.</p>
+</div>
+</div>
+<div class="bg-surface-container-low border border-outline p-8 rounded-[12px] flex flex-col justify-between">
+<div>
+<span class="font-label-caps text-label-caps text-secondary uppercase mb-8 block">Project Distribution</span>
+<div class="space-y-6">
+<div class="space-y-2">
+<div class="flex justify-between font-label-caps text-[12px]">
+<span>Residential Luxury</span>
+<span>45%</span>
+</div>
+<div class="h-[2px] w-full bg-outline-variant">
+<div class="h-full bg-primary w-[45%]"></div>
+</div>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between font-label-caps text-[12px]">
+<span>Commercial Boutique</span>
+<span>30%</span>
+</div>
+<div class="h-[2px] w-full bg-outline-variant">
+<div class="h-full bg-primary w-[30%]"></div>
+</div>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between font-label-caps text-[12px]">
+<span>Hospitality</span>
+<span>25%</span>
+</div>
+<div class="h-[2px] w-full bg-outline-variant">
+<div class="h-full bg-primary w-[25%]"></div>
+</div>
+</div>
+</div>
+</div>
+<button class="mt-8 py-4 bg-primary text-on-primary font-label-caps text-label-caps tracking-widest uppercase hover:opacity-90 transition-opacity">
+                    View Portfolio Analysis
+                </button>
+</div>
+</section>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full bg-surface/90 backdrop-blur-md border-t border-outline-variant z-50 flex justify-around items-center py-4 px-gutter">
+<div class="flex flex-col items-center justify-center text-primary font-bold">
+<span class="material-symbols-outlined" data-icon="home_work">home_work</span>
+<span class="font-label-caps text-[9px] mt-1 uppercase">Studio</span>
+</div>
+<div class="flex flex-col items-center justify-center text-secondary opacity-60">
+<span class="material-symbols-outlined" data-icon="architecture">architecture</span>
+<span class="font-label-caps text-[9px] mt-1 uppercase">Projects</span>
+</div>
+<div class="flex flex-col items-center justify-center text-secondary opacity-60">
+<span class="material-symbols-outlined" data-icon="groups">groups</span>
+<span class="font-label-caps text-[9px] mt-1 uppercase">Clients</span>
+</div>
+<div class="flex flex-col items-center justify-center text-secondary opacity-60">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+<span class="font-label-caps text-[9px] mt-1 uppercase">Finances</span>
+</div>
+</nav>
+</body></html>

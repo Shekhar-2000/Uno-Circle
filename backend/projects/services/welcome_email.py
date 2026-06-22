@@ -1,5 +1,5 @@
-"""
-Welcome Home Email — Uno Suite CRM
+﻿"""
+Welcome Home Email — Uno Circle CRM
 Sends branded credentials email when a lead converts to a client project.
 """
 import logging

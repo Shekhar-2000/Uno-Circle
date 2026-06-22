@@ -1,5 +1,5 @@
-"""
-Django settings for Uno Suite CRM.
+﻿"""
+Django settings for Uno Circle CRM.
 """
 from pathlib import Path
 from datetime import timedelta
@@ -20,13 +20,26 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     # Third-party
     'rest_framework',
+    'rest_framework.authtoken',
     'rest_framework_simplejwt',
     'rest_framework_simplejwt.token_blacklist',
     'corsheaders',
+    # Social Auth
+    'django.contrib.sites',
+    'allauth',
+    'allauth.account',
+    'allauth.socialaccount',
+    'allauth.socialaccount.providers.google',
+    'dj_rest_auth',
+    'dj_rest_auth.registration',
     # Local
+    'accounts',
     'leads',
     'projects',
+    'payments',
 ]
+
+SITE_ID = 1
 
 MIDDLEWARE = [
     'corsheaders.middleware.CorsMiddleware',
@@ -37,6 +50,7 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
+    'allauth.account.middleware.AccountMiddleware',
 ]
 
 ROOT_URLCONF = 'studiouno.urls'
@@ -107,6 +121,19 @@ REST_FRAMEWORK = {
     ],
 }
 
+AUTHENTICATION_BACKENDS = [
+    'django.contrib.auth.backends.ModelBackend',
+    'allauth.account.auth_backends.AuthenticationBackend',
+]
+
+# allauth / dj-rest-auth config
+ACCOUNT_EMAIL_REQUIRED = True
+ACCOUNT_USERNAME_REQUIRED = False
+ACCOUNT_AUTHENTICATION_METHOD = 'email'
+ACCOUNT_EMAIL_VERIFICATION = 'none' # For development
+SOCIALACCOUNT_QUERY_EMAIL = True
+SOCIALACCOUNT_ADAPTER = 'allauth.socialaccount.adapter.DefaultSocialAccountAdapter'
+
 # ─── JWT ──────────────────────────────────────────────────────────────────────
 SIMPLE_JWT = {
     'ACCESS_TOKEN_LIFETIME': timedelta(minutes=60),
@@ -120,7 +147,7 @@ SIMPLE_JWT = {
 # ─── CORS ─────────────────────────────────────────────────────────────────────
 CORS_ALLOWED_ORIGINS = config(
     'CORS_ALLOWED_ORIGINS',
-    default='http://localhost:3000',
+    default='http://localhost:3000,http://localhost:3001,https://sadden-residue-species.ngrok-free.dev',
     cast=Csv()
 )
 CORS_ALLOW_CREDENTIALS = True
@@ -134,11 +161,16 @@ EMAIL_HOST_USER = config('EMAIL_HOST_USER', default='')
 EMAIL_HOST_PASSWORD = config('EMAIL_HOST_PASSWORD', default='')
 DEFAULT_FROM_EMAIL = config('EMAIL_HOST_USER', default='noreply@studiouno.in')
 
-# ─── Uno Suite Config ─────────────────────────────────────────────────────────
-STUDIO_NAME = config('STUDIO_NAME', default='Uno Suite')
+# ─── Uno Circle Config ─────────────────────────────────────────────────────────
+STUDIO_NAME = config('STUDIO_NAME', default='Uno Circle')
 STUDIO_EMAIL = config('STUDIO_EMAIL', default='')
 STUDIO_WEBSITE = config('STUDIO_WEBSITE', default='https://studiouno.in')
 STUDIO_PORTFOLIO = config('STUDIO_PORTFOLIO', default=STUDIO_WEBSITE)
+
+# ─── Razorpay ─────────────────────────────────────────────────────────────────
+RAZORPAY_KEY_ID = config('RAZORPAY_KEY_ID', default='')
+RAZORPAY_KEY_SECRET = config('RAZORPAY_KEY_SECRET', default='')
+RAZORPAY_WEBHOOK_SECRET = config('RAZORPAY_WEBHOOK_SECRET', default='')
 
 # ─── WhatsApp Cloud API ──────────────────────────────────────────────────────
 WHATSAPP_API_TOKEN = config('WHATSAPP_API_TOKEN', default='')

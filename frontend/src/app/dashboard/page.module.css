@@ -1,0 +1,312 @@
+.container {
+  display: flex;
+  min-height: 100vh;
+  background: #f9f9f9;
+}
+
+.main {
+  flex: 1;
+  margin-left: 220px;
+  padding: 32px;
+  overflow-y: auto;
+}
+
+.header {
+  margin-bottom: 32px;
+}
+
+.header h1 {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 36px;
+  font-weight: 500;
+  color: #333333;
+  margin: 0 0 8px 0;
+  letter-spacing: -0.5px;
+}
+
+.subtitle {
+  font-size: 14px;
+  color: #999999;
+  margin: 0;
+  font-family: "Inter", sans-serif;
+}
+
+.loading,
+.error {
+  text-align: center;
+  padding: 64px 32px;
+  font-size: 16px;
+  color: #666666;
+}
+
+.error {
+  color: #d73a49;
+}
+
+/* KPI Section */
+.kpiSection {
+  margin-bottom: 32px;
+}
+
+.kpiGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+}
+
+.kpiCard {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.kpiCard:hover {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.10);
+  transform: translateY(-2px);
+}
+
+.kpiIcon {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, rgba(201, 168, 76, 0.1) 0%, rgba(201, 168, 76, 0.05) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #c9a84c;
+  flex-shrink: 0;
+}
+
+.kpiIcon svg {
+  width: 24px;
+  height: 24px;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.kpiContent {
+  flex: 1;
+}
+
+.kpiValue {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 28px;
+  font-weight: 600;
+  color: #333333;
+  margin-bottom: 4px;
+}
+
+.kpiLabel {
+  font-size: 12px;
+  color: #999999;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  font-family: "Inter", sans-serif;
+}
+
+/* Charts Section */
+.chartsSection {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.chartCard {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+}
+
+.chartCard h2 {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 18px;
+  font-weight: 500;
+  color: #333333;
+  margin: 0 0 16px 0;
+}
+
+/* Bottom Section */
+.bottomSection {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.activityCard,
+.performersCard {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+}
+
+.activityCard h2,
+.performersCard h2 {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 18px;
+  font-weight: 500;
+  color: #333333;
+  margin: 0 0 16px 0;
+}
+
+/* Activity List */
+.activityList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.activityItem {
+  display: flex;
+  gap: 12px;
+  padding: 12px;
+  border-left: 3px solid transparent;
+  transition: all 0.2s ease;
+}
+
+.activityItem:hover {
+  background: #f9f9f9;
+  border-left-color: #c9a84c;
+}
+
+.activityDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #c9a84c;
+  margin-top: 6px;
+  flex-shrink: 0;
+}
+
+.activityContent {
+  flex: 1;
+}
+
+.activityText {
+  font-size: 13px;
+  color: #333333;
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+
+.activityMeta {
+  font-size: 11px;
+  color: #999999;
+}
+
+.dot {
+  margin: 0 4px;
+}
+
+/* Performers List */
+.performersList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.performerItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  background: #f9f9f9;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+}
+
+.performerItem:hover {
+  background: #f2f2f2;
+}
+
+.performerRank {
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  background: #c9a84c;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 12px;
+  flex-shrink: 0;
+}
+
+.performerInfo {
+  flex: 1;
+}
+
+.performerName {
+  font-size: 13px;
+  color: #333333;
+  font-weight: 500;
+}
+
+.performerStats {
+  font-size: 11px;
+  color: #999999;
+  margin-top: 2px;
+}
+
+.empty {
+  text-align: center;
+  padding: 24px;
+  color: #999999;
+  font-size: 13px;
+  margin: 0;
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+  .bottomSection {
+    grid-template-columns: 1fr;
+  }
+
+  .chartsSection {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .main {
+    margin-left: 0;
+    padding: 16px;
+  }
+
+  .header h1 {
+    font-size: 24px;
+  }
+
+  .kpiGrid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .kpiCard {
+    padding: 16px;
+    gap: 12px;
+  }
+
+  .kpiValue {
+    font-size: 22px;
+  }
+
+  .kpiIcon {
+    font-size: 24px;
+  }
+
+  .chartCard {
+    padding: 16px;
+  }
+}

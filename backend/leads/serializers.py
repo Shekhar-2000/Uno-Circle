@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from .models import Lead, TeamMember, FollowUp
+from .models import Lead, TeamMember, FollowUp, Remark, InventoryUnit, BookingDetails, AuditLog, Notification, ChatMessage
 
 
 # ─── Team Member ──────────────────────────────────────────────────────────────
@@ -23,11 +23,14 @@ class TeamMemberSerializer(serializers.ModelSerializer):
 class FollowUpSerializer(serializers.ModelSerializer):
     """Full follow-up serializer for read operations."""
     created_by_name = serializers.SerializerMethodField()
+    task_type_display = serializers.CharField(source='get_task_type_display', read_only=True)
+    status_display = serializers.CharField(source='get_status_display', read_only=True)
 
     class Meta:
         model = FollowUp
         fields = [
             'id', 'lead', 'scheduled_date', 'note',
+            'task_type', 'task_type_display', 'status', 'status_display',
             'completed', 'completed_at',
             'created_by', 'created_by_name', 'created_at',
         ]
@@ -44,7 +47,7 @@ class FollowUpCreateSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = FollowUp
-        fields = ['scheduled_date', 'note']
+        fields = ['scheduled_date', 'note', 'task_type', 'status']
 
 
 # ─── Lead ─────────────────────────────────────────────────────────────────────
@@ -66,6 +69,7 @@ class LeadSerializer(serializers.ModelSerializer):
         read_only_fields = [
             'id', 'value_drop_sent', 'value_drop_sent_at',
             'value_drop_channel', 'created_at', 'updated_at',
+            'last_whatsapp_followup',
         ]
 
     def get_assigned_to_name(self, obj):
@@ -85,6 +89,7 @@ class LeadCreateSerializer(serializers.ModelSerializer):
         fields = [
             'name', 'email', 'phone',
             'budget', 'project_type', 'property_category', 'lead_source',
+            'notes',
         ]
 
     def validate_phone(self, value):
@@ -131,3 +136,73 @@ class LeadWebhookSerializer(serializers.ModelSerializer):
         elif attrs.get('full_name'):
             attrs.pop('full_name')
         return attrs
+
+
+# ─── New Models ───────────────────────────────────────────────────────────────
+
+class RemarkSerializer(serializers.ModelSerializer):
+    created_by_name = serializers.SerializerMethodField()
+
+    class Meta:
+        model = Remark
+        fields = ['id', 'lead', 'text', 'created_by', 'created_by_name', 'created_at']
+        read_only_fields = ['id', 'created_by', 'created_at']
+
+    def get_created_by_name(self, obj):
+        if obj.created_by:
+            return obj.created_by.get_full_name() or obj.created_by.username
+        return None
+
+class InventoryUnitSerializer(serializers.ModelSerializer):
+    status_display = serializers.CharField(source='get_status_display', read_only=True)
+    unit_type_display = serializers.CharField(source='get_unit_type_display', read_only=True)
+
+    class Meta:
+        model = InventoryUnit
+        fields = '__all__'
+        read_only_fields = ['id', 'created_at', 'updated_at']
+
+class BookingDetailsSerializer(serializers.ModelSerializer):
+    payment_mode_display = serializers.CharField(source='get_payment_mode_display', read_only=True)
+    payment_status_display = serializers.CharField(source='get_payment_status_display', read_only=True)
+
+    class Meta:
+        model = BookingDetails
+        fields = '__all__'
+        read_only_fields = ['id', 'created_at']
+
+class AuditLogSerializer(serializers.ModelSerializer):
+    user_name = serializers.SerializerMethodField()
+
+    class Meta:
+        model = AuditLog
+        fields = ['id', 'user', 'user_name', 'action', 'entity_id', 'entity_name', 'details', 'timestamp']
+        read_only_fields = ['id', 'timestamp']
+
+    def get_user_name(self, obj):
+        if obj.user:
+            return obj.user.get_full_name() or obj.user.username
+        return 'System'
+
+class NotificationSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Notification
+        fields = '__all__'
+        read_only_fields = ['id', 'created_at']
+
+class ChatMessageSerializer(serializers.ModelSerializer):
+    sender_name = serializers.SerializerMethodField()
+    receiver_name = serializers.SerializerMethodField()
+
+    class Meta:
+        model = ChatMessage
+        fields = ['id', 'sender', 'sender_name', 'receiver', 'receiver_name', 'text', 'task', 'is_read', 'timestamp']
+        read_only_fields = ['id', 'timestamp']
+
+    def get_sender_name(self, obj):
+        return obj.sender.get_full_name() or obj.sender.username
+
+    def get_receiver_name(self, obj):
+        if obj.receiver:
+            return obj.receiver.get_full_name() or obj.receiver.username
+        return None

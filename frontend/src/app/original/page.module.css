@@ -1,0 +1,976 @@
+/* Original Page Module Styles */
+.main {
+  background: var(--color-bg);
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* ─── Navigation ─────────────────────────────────────────────────────────── */
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 100;
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--color-border);
+  height: 80px;
+}
+
+.navContent {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+  height: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.navLogo {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  letter-spacing: 0.5px;
+}
+
+.navLogo span {
+  font-weight: 300;
+  color: var(--color-accent);
+}
+
+.navLinks {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.navLinkItem {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+.navLinkItem:hover {
+  color: var(--color-accent);
+}
+
+.loginLink {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  text-decoration: none;
+  padding: 10px 24px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  transition: all var(--transition-base);
+  background: var(--color-bg);
+}
+
+.loginLink:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.signupLink {
+  font-size: 13px;
+  font-weight: 600;
+  color: #ffffff;
+  text-decoration: none;
+  padding: 10px 24px;
+  background: var(--color-accent);
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius-full);
+  transition: all var(--transition-base);
+  box-shadow: 0 4px 14px rgba(201, 168, 76, 0.25);
+}
+
+.signupLink:hover {
+  background: var(--color-accent-dark);
+  border-color: var(--color-accent-dark);
+  transform: translateY(-1px);
+}
+
+/* ─── Hero Section ────────────────────────────────────────────────────────── */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 160px 0 100px;
+  overflow: hidden;
+  background: var(--color-surface);
+}
+
+.heroBgWrapper {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.heroBg {
+  width: 100%;
+  height: 100%;
+  background-image: radial-gradient(circle at 70% 30%, rgba(245, 239, 226, 0.4) 0%, transparent 60%);
+}
+
+.heroOverlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg, transparent 50%, var(--color-surface) 100%);
+}
+
+.heroContent {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+  position: relative;
+  z-index: 2;
+}
+
+.heroInner {
+  max-width: 720px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+  animation: fadeInUp 0.8s ease both;
+}
+
+.divider {
+  width: 40px;
+  height: 1.5px;
+  background: var(--color-accent);
+  margin-top: -8px;
+}
+
+.heroTitle {
+  font-family: var(--font-display);
+  font-size: clamp(3.2rem, 7vw, 5.2rem);
+  font-weight: 300;
+  line-height: 1.05;
+  color: var(--color-text-primary);
+  margin: 0;
+  letter-spacing: -1px;
+}
+
+.heroTitleItalic {
+  font-style: italic;
+  font-weight: 300;
+  color: var(--color-accent);
+}
+
+.heroSubtitle {
+  font-size: clamp(16px, 2vw, 19px);
+  color: var(--color-text-secondary);
+  line-height: 1.65;
+  font-weight: 300;
+  margin: 8px 0 12px;
+}
+
+.heroStats {
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 24px 36px;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  box-shadow: var(--shadow-card);
+  margin-top: 12px;
+}
+
+.heroStat {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.heroStatNum {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 400;
+  color: var(--color-accent);
+  line-height: 1;
+}
+
+.heroStatLabel {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.heroStatDivider {
+  width: 1px;
+  height: 40px;
+  background: var(--color-border);
+}
+
+.heroBtns {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.heroCta {
+  padding: 16px 40px;
+  font-size: 13px;
+  box-shadow: 0 8px 24px rgba(201, 168, 76, 0.3);
+}
+
+.heroPricingBtn {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  text-decoration: none;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 14px 24px;
+  transition: color var(--transition-fast);
+}
+
+.heroPricingBtn:hover {
+  color: var(--color-accent);
+}
+
+.scrollIndicator {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.scrollLine {
+  width: 1px;
+  height: 40px;
+  background: var(--color-border);
+  position: relative;
+  overflow: hidden;
+}
+
+.scrollLine::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--color-accent);
+  transform: translateY(-100%);
+  animation: scrollAnim 2s infinite cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+.scrollText {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+@keyframes scrollAnim {
+  0% { transform: translateY(-100%); }
+  50% { transform: translateY(0); }
+  100% { transform: translateY(100%); }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ─── Features Section ───────────────────────────────────────────────────── */
+.featuresSection {
+  padding: 120px 0 100px;
+  background: var(--color-bg);
+  border-top: 1px solid var(--color-border);
+}
+
+.featuresInner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.featuresSectionHeader {
+  margin-bottom: 72px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.featuresSectionTitle {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 5vw, 3.8rem);
+  font-weight: 300;
+  color: var(--color-text-primary);
+  margin: 0;
+  line-height: 1.15;
+  letter-spacing: -0.5px;
+}
+
+.featuresSectionItalic {
+  font-style: italic;
+  font-weight: 300;
+  color: var(--color-accent);
+}
+
+.featuresGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid rgba(201, 168, 76, 0.15);
+  border-bottom: 1px solid rgba(201, 168, 76, 0.15);
+}
+
+.featureCard {
+  padding: 56px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  border-right: 1px solid rgba(201, 168, 76, 0.15);
+  transition: background 0.3s ease;
+}
+
+.featureCard:last-child {
+  border-right: none;
+}
+
+.featureCard:hover {
+  background: #fcf7eb;
+}
+
+.featureCardNum {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  font-weight: 300;
+  color: var(--color-accent);
+  line-height: 1;
+  opacity: 0.85;
+}
+
+.featureCardTitle {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 500;
+  color: #333333;
+  margin: 0;
+  letter-spacing: 0.3px;
+}
+
+.featureCardDesc {
+  font-size: 14px;
+  color: #666666;
+  line-height: 1.75;
+  font-weight: 300;
+  margin: 0;
+}
+
+/* ─── Pricing Section ────────────────────────────────────────────────────── */
+.pricingSection {
+  padding: 100px 0 80px;
+  background: var(--color-surface);
+  position: relative;
+}
+
+.pricingSection::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 1px;
+  height: 80px;
+  background: linear-gradient(to bottom, var(--color-accent), transparent);
+}
+
+.pricingInner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.pricingSectionHeader {
+  text-align: center;
+  margin-bottom: 64px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.pricingSectionTitle {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 300;
+  color: var(--color-text-primary);
+  margin: 0;
+}
+
+.pricingSectionSub {
+  font-size: 15px;
+  color: var(--color-text-muted);
+  margin: 0;
+}
+
+.pricingGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.planCard {
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 36px 28px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  position: relative;
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.planCard:hover {
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.07);
+  transform: translateY(-3px);
+}
+
+.planCardFeatured {
+  background: #ffffff;
+  border-color: var(--color-accent);
+  border-width: 2px;
+  box-shadow: 0 16px 48px rgba(201, 168, 76, 0.25);
+  transform: translateY(-14px);
+}
+
+.planCardFeatured:hover {
+  transform: translateY(-18px);
+  box-shadow: 0 20px 56px rgba(0, 0, 0, 0.22);
+}
+
+.planBadge {
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--color-accent);
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 5px 16px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+
+.planHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.planName {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 400;
+  color: var(--color-text-primary);
+  margin: 0;
+}
+
+.planCardFeatured .planName {
+  color: #333333;
+}
+
+.planTagline {
+  font-size: 13px;
+  color: var(--color-text-muted);
+  line-height: 1.5;
+  margin: 0;
+  font-weight: 300;
+}
+
+.planCardFeatured .planTagline {
+  color: #666666;
+}
+
+.planPrice {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.planPriceNum {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  font-weight: 300;
+  color: var(--color-accent);
+  line-height: 1;
+}
+
+.planCardFeatured .planPriceNum {
+  color: var(--color-accent);
+}
+
+.planPricePer {
+  font-size: 13px;
+  color: var(--color-text-muted);
+  font-weight: 300;
+}
+
+.planCardFeatured .planPricePer {
+  color: #999999;
+}
+
+.planDivider {
+  width: 100%;
+  height: 1px;
+  background: var(--color-border);
+  margin: -8px 0;
+}
+
+.planCardFeatured .planDivider {
+  background: rgba(201, 168, 76, 0.2);
+}
+
+.planFeatures {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+
+.planFeatureItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 13.5px;
+  color: var(--color-text-secondary);
+  line-height: 1.5;
+}
+
+.planCardFeatured .planFeatureItem {
+  color: #555555;
+}
+
+.planFeatureCheck {
+  color: var(--color-accent);
+  font-size: 12px;
+  flex-shrink: 0;
+  margin-top: 2px;
+  font-weight: 700;
+}
+
+.planCta {
+  display: block;
+  text-align: center;
+  padding: 13px 24px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  border: 1.5px solid var(--color-accent);
+  color: var(--color-accent);
+  background: transparent;
+  margin-top: 8px;
+}
+
+.planCta:hover {
+  background: var(--color-accent);
+  color: #ffffff;
+}
+
+.planCtaFeatured {
+  background: var(--color-accent);
+  color: #ffffff;
+}
+
+.planCtaFeatured:hover {
+  background: transparent;
+  color: var(--color-accent);
+}
+
+.pricingNote {
+  text-align: center;
+  margin-top: 48px;
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+
+/* ─── Form Section ────────────────────────────────────────────────────────── */
+.formSection {
+  padding: 100px 0 80px;
+  position: relative;
+  background: var(--color-surface);
+}
+
+.formSection::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 1px;
+  height: 80px;
+  background: linear-gradient(to bottom, var(--color-accent), transparent);
+}
+
+.formContainer {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 64px;
+  align-items: start;
+}
+
+/* ─── Form Info (Left) ────────────────────────────────────────────────────── */
+.formInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  position: sticky;
+  top: 100px;
+  animation: fadeInUp 0.8s ease 0.1s both;
+}
+
+.formInfoTitle {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 4vw, 3.5rem);
+  font-weight: 300;
+  line-height: 1.15;
+  color: var(--color-text-primary);
+  margin: 0;
+}
+
+.formInfoDesc {
+  font-size: 15px;
+  color: var(--color-text-secondary);
+  line-height: 1.8;
+  font-weight: 300;
+}
+
+.formFeatures {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 8px;
+}
+
+.formFeature {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  color: var(--color-text-secondary);
+}
+
+.formFeatureIcon {
+  color: var(--color-accent);
+  font-size: 10px;
+  flex-shrink: 0;
+}
+
+/* ─── Form Card (Right) ───────────────────────────────────────────────────── */
+.formCard {
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  animation: fadeInUp 0.8s ease 0.3s both;
+  box-shadow: var(--shadow-card);
+}
+
+.formCardHeader {
+  padding: 32px 36px 24px;
+  border-bottom: 1px solid var(--color-border);
+  background: linear-gradient(135deg, var(--color-bg) 0%, rgba(51, 51, 51, 0.02) 100%);
+}
+
+.formCardTitle {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 300;
+  color: var(--color-text-primary);
+  margin: 0 0 6px;
+  letter-spacing: 0.5px;
+}
+
+.formCardSubtitle {
+  font-size: 12px;
+  color: var(--color-text-muted);
+  letter-spacing: 0.5px;
+}
+
+.form {
+  padding: 32px 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.formRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.radioCardCustom {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 12px 14px;
+}
+
+.radioGroup4 {
+  grid-template-columns: repeat(2, 1fr) !important;
+}
+
+.radioCardTitle {
+  font-size: 14px;
+  font-weight: 500;
+  color: inherit;
+}
+
+.radioCardSub {
+  font-size: 11px;
+  color: var(--color-text-muted);
+  font-weight: 400;
+  margin-top: 2px;
+}
+
+.errorAlert {
+  padding: 12px 16px;
+  background: rgba(239, 68, 68, 0.06);
+  border: 1px solid rgba(239, 68, 68, 0.15);
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  color: #dc2626;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.submitBtn {
+  margin-top: 4px;
+  height: 52px;
+  font-size: 13px;
+  letter-spacing: 2px;
+  position: relative;
+  overflow: hidden;
+}
+
+.submitBtn::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -60%;
+  width: 30%;
+  height: 200%;
+  background: rgba(255, 255, 255, 0.2);
+  transform: skewX(-20deg);
+  transition: left 0.6s ease;
+}
+
+.submitBtn:hover:not(:disabled)::before {
+  left: 130%;
+}
+
+.formDisclaimer {
+  font-size: 11px;
+  color: var(--color-text-muted);
+  text-align: center;
+  line-height: 1.6;
+}
+
+/* ─── Success Screen ──────────────────────────────────────────────────────── */
+.successScreen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 24px;
+  background:
+    radial-gradient(ellipse at center, rgba(51, 51, 51, 0.03) 0%, transparent 70%),
+    var(--color-bg);
+}
+
+.successCard {
+  max-width: 520px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+  animation: fadeInUp 0.8s ease both;
+}
+
+.successIcon {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  border: 1px solid var(--color-accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-accent-subtle);
+  margin-bottom: 8px;
+  animation: pulse-accent 2s ease infinite;
+}
+
+.successTitle {
+  font-family: var(--font-display);
+  font-size: 3rem;
+  font-weight: 300;
+  color: var(--color-text-primary);
+  margin: 0;
+}
+
+.successDesc {
+  font-size: 15px;
+  color: var(--color-text-secondary);
+  line-height: 1.8;
+  max-width: 420px;
+}
+
+.successDivider {
+  width: 40px;
+  height: 1px;
+  background: var(--color-accent);
+  margin: 8px auto;
+}
+
+.successFollow {
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+
+/* ─── Footer ──────────────────────────────────────────────────────────────── */
+.footer {
+  text-align: center;
+  padding: 32px 24px;
+  border-top: 1px solid var(--color-border);
+  font-size: 12px;
+  color: var(--color-text-muted);
+  letter-spacing: 0.5px;
+}
+
+/* ─── Responsive ──────────────────────────────────────────────────────────── */
+@media (max-width: 1000px) {
+  .pricingGrid {
+    grid-template-columns: 1fr;
+    max-width: 440px;
+    margin: 0 auto;
+  }
+
+  .planCardFeatured {
+    transform: none;
+  }
+
+  .planCardFeatured:hover {
+    transform: translateY(-3px);
+  }
+}
+
+@media (max-width: 1100px) {
+  .featuresGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .featureCard {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  }
+
+  .featureCard:nth-child(2),
+  .featureCard:nth-child(4) {
+    border-right: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .formContainer {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+
+  .formInfo {
+    position: static;
+  }
+
+  .heroStats {
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 20px 24px;
+  }
+
+  .heroStatDivider {
+    display: none;
+  }
+
+  .formRow {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .heroTitle {
+    font-size: 3rem;
+  }
+
+  .featuresGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .featureCard {
+    border-right: none;
+  }
+
+  .form {
+    padding: 24px 20px;
+  }
+
+  .formCardHeader {
+    padding: 24px 20px 20px;
+  }
+
+  .radioGroup4 {
+    grid-template-columns: 1fr !important;
+  }
+}

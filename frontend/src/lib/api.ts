@@ -1,5 +1,5 @@
 /**
- * Uno Suite CRM — Auth-Aware API Utility
+ * Uno Circle CRM — Auth-Aware API Utility
  * Handles JWT token management, auto-refresh, and authenticated requests.
  */
 
@@ -12,6 +12,7 @@ const TOKEN_KEYS = {
   refresh: "studiouno_refresh_token",
   isStaff: "studiouno_is_staff",
   userName: "studiouno_user_name",
+  teamRole: "studiouno_team_role",
 } as const;
 
 export function getAccessToken(): string | null {
@@ -28,7 +29,8 @@ export function setTokens(
   access: string,
   refresh: string,
   isStaff?: boolean,
-  userName?: string
+  userName?: string,
+  teamRole?: string
 ): void {
   localStorage.setItem(TOKEN_KEYS.access, access);
   localStorage.setItem(TOKEN_KEYS.refresh, refresh);
@@ -38,6 +40,9 @@ export function setTokens(
   if (userName) {
     localStorage.setItem(TOKEN_KEYS.userName, userName);
   }
+  if (teamRole !== undefined) {
+    localStorage.setItem(TOKEN_KEYS.teamRole, teamRole);
+  }
 }
 
 export function clearTokens(): void {
@@ -45,6 +50,7 @@ export function clearTokens(): void {
   localStorage.removeItem(TOKEN_KEYS.refresh);
   localStorage.removeItem(TOKEN_KEYS.isStaff);
   localStorage.removeItem(TOKEN_KEYS.userName);
+  localStorage.removeItem(TOKEN_KEYS.teamRole);
 }
 
 export function isStaffUser(): boolean {
@@ -55,6 +61,40 @@ export function isStaffUser(): boolean {
 export function getUserName(): string {
   if (typeof window === "undefined") return "";
   return localStorage.getItem(TOKEN_KEYS.userName) || "";
+}
+
+// ─── Team Role ───────────────────────────────────────────────────────────────
+
+export type TeamRole = "MANAGER" | "SALES" | "DESIGN_CONSULTANT" | "";
+
+export function getTeamRole(): TeamRole {
+  if (typeof window === "undefined") return "";
+  return (localStorage.getItem(TOKEN_KEYS.teamRole) || "") as TeamRole;
+}
+
+export function isManager(): boolean {
+  return getTeamRole() === "MANAGER";
+}
+
+export function isSales(): boolean {
+  return getTeamRole() === "SALES";
+}
+
+export function isDesignConsultant(): boolean {
+  return getTeamRole() === "DESIGN_CONSULTANT";
+}
+
+export function canAccessTeamTab(): boolean {
+  return getTeamRole() === "MANAGER";
+}
+
+export function canAccessAnalytics(): boolean {
+  return getTeamRole() === "MANAGER";
+}
+
+export function canCreateLeads(): boolean {
+  const role = getTeamRole();
+  return role === "MANAGER" || role === "SALES";
 }
 
 // ─── Token Introspection ─────────────────────────────────────────────────────
@@ -150,7 +190,7 @@ export async function fetchWithAuth(
 
   const headers = new Headers(options.headers);
   headers.set("Authorization", `Bearer ${token}`);
-  if (!headers.has("Content-Type") && options.body) {
+  if (!headers.has("Content-Type") && options.body && !(options.body instanceof FormData)) {
     headers.set("Content-Type", "application/json");
   }
 
@@ -237,10 +277,37 @@ export async function login(
     }
 
     const data = await res.json();
-    setTokens(data.access, data.refresh, data.is_staff, data.name);
+    setTokens(data.access, data.refresh, data.is_staff, data.name, data.team_role ?? "");
     return { success: true };
   } catch {
     return { success: false, error: "Network error. Please try again." };
+  }
+}
+
+export async function googleLogin(
+  accessToken: string
+): Promise<{ success: boolean; error?: string }> {
+  try {
+    const res = await fetch(`${API_BASE}/api/auth/google/`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ access_token: accessToken }),
+    });
+
+    if (!res.ok) {
+      const data = await res.json().catch(() => ({}));
+      return {
+        success: false,
+        error: data.non_field_errors?.[0] || "Google authentication failed.",
+      };
+    }
+
+    const data = await res.json();
+    // Social login returns tokens in a slightly different format (access and refresh)
+    setTokens(data.access, data.refresh, data.user.is_staff, data.user.name, data.user.team_role ?? "");
+    return { success: true };
+  } catch {
+    return { success: false, error: "Network error during Google login." };
   }
 }
 

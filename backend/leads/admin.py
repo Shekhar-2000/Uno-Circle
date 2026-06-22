@@ -1,7 +1,7 @@
 from django.contrib import admin
 from django.utils.html import format_html
 from django.utils import timezone
-from .models import Lead, TeamMember, FollowUp
+from .models import Lead, TeamMember, FollowUp, Remark, InventoryUnit, BookingDetails, AuditLog, Notification, ChatMessage
 from .services.value_drop import trigger_value_drop
 
 
@@ -35,10 +35,10 @@ class FollowUpAdmin(admin.ModelAdmin):
 
     def status_icon(self, obj):
         if obj.completed:
-            return format_html('<span style="color:#10b981;font-weight:600;">✓ Done</span>')
+            return format_html('<span style="color:#10b981;font-weight:600;">{}</span>', '✓ Done')
         if obj.scheduled_date < timezone.now():
-            return format_html('<span style="color:#ef4444;font-weight:600;">⚠ Overdue</span>')
-        return format_html('<span style="color:#3b82f6;font-weight:600;">○ Pending</span>')
+            return format_html('<span style="color:#ef4444;font-weight:600;">{}</span>', '⚠ Overdue')
+        return format_html('<span style="color:#3b82f6;font-weight:600;">{}</span>', '○ Pending')
     status_icon.short_description = 'Status'
 
     def note_preview(self, obj):
@@ -123,7 +123,7 @@ class LeadAdmin(admin.ModelAdmin):
                 channel
             )
         return format_html(
-            '<span style="color:#6b7280;">Pending</span>'
+            '<span style="color:#6b7280;">{}</span>', 'Pending'
         )
     value_drop_badge.short_description = 'Value Drop'
 
@@ -149,3 +149,42 @@ class LeadAdmin(admin.ModelAdmin):
     @admin.action(description='Mark as Lost')
     def mark_as_lost(self, request, queryset):
         queryset.update(status=Lead.Status.LOST)
+
+
+# ─── New Models Admin ────────────────────────────────────────────────────────
+
+@admin.register(Remark)
+class RemarkAdmin(admin.ModelAdmin):
+    list_display = ['lead', 'created_by', 'created_at']
+    search_fields = ['lead__name', 'text']
+    raw_id_fields = ['lead', 'created_by']
+
+@admin.register(InventoryUnit)
+class InventoryUnitAdmin(admin.ModelAdmin):
+    list_display = ['project', 'unit_number', 'status', 'unit_type', 'price']
+    list_filter = ['status', 'unit_type', 'project']
+    search_fields = ['unit_number', 'project']
+    raw_id_fields = ['sold_to']
+
+@admin.register(BookingDetails)
+class BookingDetailsAdmin(admin.ModelAdmin):
+    list_display = ['applicant_name', 'lead', 'payment_status', 'created_at']
+    list_filter = ['payment_mode', 'payment_status']
+    search_fields = ['applicant_name', 'pan_number', 'aadhar_number']
+    raw_id_fields = ['lead', 'inventory_unit']
+
+@admin.register(AuditLog)
+class AuditLogAdmin(admin.ModelAdmin):
+    list_display = ['user', 'action', 'entity_name', 'timestamp']
+    list_filter = ['timestamp']
+    search_fields = ['user__username', 'action', 'entity_name']
+
+@admin.register(Notification)
+class NotificationAdmin(admin.ModelAdmin):
+    list_display = ['user', 'title', 'is_read', 'created_at']
+    list_filter = ['is_read', 'created_at']
+
+@admin.register(ChatMessage)
+class ChatMessageAdmin(admin.ModelAdmin):
+    list_display = ['sender', 'receiver', 'is_read', 'timestamp']
+    list_filter = ['is_read', 'timestamp']

@@ -1,5 +1,5 @@
-"""
-Value Drop Service — Uno Suite CRM
+﻿"""
+Value Drop Service — Uno Circle CRM
 Automatically sends the welcome PDF + email and/or WhatsApp message on lead creation.
 """
 import logging

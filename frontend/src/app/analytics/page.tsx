@@ -2,7 +2,8 @@
 
 import { useEffect, useState, useCallback } from "react";
 import { useRouter } from "next/navigation";
-import { apiGet, isAuthenticated, isStaffUser, logout } from "@/lib/api";
+import { apiGet, isAuthenticated, isManager, logout, getUserName, getTeamRole } from "@/lib/api";
+import Sidebar from "@/components/Sidebar";
 import styles from "./page.module.css";
 import {
   BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer,
@@ -14,8 +15,8 @@ import {
 
 interface Summary {
   total_leads: number;
-  won: number;
-  lost: number;
+  converted: number;
+  closed: number;
   win_rate: number;
   active_projects: number;
   total_project_value: number;
@@ -29,6 +30,8 @@ interface AnalyticsData {
   by_source: { source: string; count: number }[];
   by_budget: { budget: string; count: number }[];
   by_property: { category: string; count: number }[];
+  conversion_funnel: { stage: string; leads: number }[];
+  revenue_by_phase: { phase: string; value: number }[];
   monthly_trend: { month: string; leads: number }[];
 }
 
@@ -63,10 +66,19 @@ export default function AnalyticsPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [lastUpdated, setLastUpdated] = useState<Date | null>(null);
+  const [fromDate, setFromDate] = useState<string>("");
+  const [toDate, setToDate] = useState<string>("");
+  const [exporting, setExporting] = useState(false);
 
   const fetchData = useCallback(async () => {
     try {
-      const res = await apiGet("/api/leads/analytics/");
+      let url = "/api/leads/analytics/";
+      const params = new URLSearchParams();
+      if (fromDate) params.append("from", fromDate);
+      if (toDate) params.append("to", toDate);
+      if (params.toString()) url += "?" + params.toString();
+
+      const res = await apiGet(url);
       if (res.ok) {
         setData(await res.json());
         setLastUpdated(new Date());
@@ -79,10 +91,34 @@ export default function AnalyticsPage() {
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [fromDate, toDate]);
+
+  const handleExportCSV = async (type: "leads" | "pipeline" | "team") => {
+    setExporting(true);
+    try {
+      let url = `/api/leads/analytics/export/?type=${type}`;
+      if (fromDate) url += `&from=${fromDate}`;
+      if (toDate) url += `&to=${toDate}`;
+
+      const res = await apiGet(url);
+      const blob = await res.blob();
+      const downloadUrl = window.URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = downloadUrl;
+      a.download = `analytics_${type}_${new Date().toISOString().split("T")[0]}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      window.URL.revokeObjectURL(downloadUrl);
+    } catch (e) {
+      alert("Failed to export CSV: " + (e instanceof Error ? e.message : "Unknown error"));
+    } finally {
+      setExporting(false);
+    }
+  };
 
   useEffect(() => {
-    if (!isAuthenticated() || !isStaffUser()) { router.replace("/login"); return; }
+    if (!isAuthenticated() || !isManager()) { router.replace("/hub"); return; }
     fetchData();
     const interval = setInterval(fetchData, 30000);
     return () => clearInterval(interval);
@@ -104,18 +140,17 @@ export default function AnalyticsPage() {
 
   if (!data) return null;
 
-  const { summary, by_status, by_source, by_budget, by_property, monthly_trend } = data;
+  const { summary, by_status, by_source, by_budget, by_property, conversion_funnel, revenue_by_phase, monthly_trend } = data;
   const collectionRate = summary.total_project_value > 0
     ? Math.round((summary.total_paid / summary.total_project_value) * 100)
     : 0;
 
   return (
     <div className={styles.page}>
-      {/* ── Nav ── */}
+      <Sidebar userName={getUserName() || "Admin"} teamRole={getTeamRole() || "MANAGER"} />
+      {/* ── Top bar (sits next to unified sidebar) ── */}
       <header className={styles.nav}>
         <div className={styles.navLeft}>
-          <button className={styles.backBtn} onClick={() => router.push("/hub")}>← Hub</button>
-          <div className={styles.navLogo}>Uno <span>Suite</span></div>
           <span className={styles.navTitle}>Analytics</span>
         </div>
         <div className={styles.navRight}>
@@ -125,19 +160,63 @@ export default function AnalyticsPage() {
             </span>
           )}
           <button className={styles.refreshBtn} onClick={fetchData}>Refresh</button>
-          <button className={styles.crmBtn} onClick={() => router.push("/admin")}>CRM →</button>
-          <button className={styles.logoutBtn} onClick={() => { logout(); router.push("/login"); }}>Sign Out</button>
         </div>
       </header>
 
       <main className={styles.main}>
+
+        {/* ── Filters & Export ── */}
+        <section className={styles.filterSection}>
+          <div className={styles.filterControls}>
+            <div className={styles.filterGroup}>
+              <label htmlFor="fromDate">From:</label>
+              <input
+                id="fromDate"
+                type="date"
+                value={fromDate}
+                onChange={(e) => setFromDate(e.target.value)}
+                className={styles.dateInput}
+              />
+            </div>
+            <div className={styles.filterGroup}>
+              <label htmlFor="toDate">To:</label>
+              <input
+                id="toDate"
+                type="date"
+                value={toDate}
+                onChange={(e) => setToDate(e.target.value)}
+                className={styles.dateInput}
+              />
+            </div>
+            <button
+              className={styles.filterBtn}
+              onClick={fetchData}
+              disabled={loading}
+            >
+              Apply Filter
+            </button>
+            {(fromDate || toDate) && (
+              <button
+                className={styles.filterBtnClear}
+                onClick={() => { setFromDate(""); setToDate(""); }}
+              >
+                Clear
+              </button>
+            )}
+          </div>
+          <div className={styles.exportGroup}>
+            <button className={styles.exportBtn} onClick={() => handleExportCSV("leads")} disabled={exporting}>📥 Export Leads</button>
+            <button className={styles.exportBtn} onClick={() => handleExportCSV("pipeline")} disabled={exporting}>📥 Export Pipeline</button>
+            <button className={styles.exportBtn} onClick={() => handleExportCSV("team")} disabled={exporting}>📥 Export Team</button>
+          </div>
+        </section>
 
         {/* ── Summary Cards ── */}
         <section className={styles.section}>
           <h2 className={styles.sectionTitle}>Overview</h2>
           <div className={styles.statGrid}>
             <StatCard label="Total Leads" value={summary.total_leads} />
-            <StatCard label="Won" value={summary.won} sub="conversions" />
+            <StatCard label="Converted" value={summary.converted} sub="deals won" />
             <StatCard label="Win Rate" value={`${summary.win_rate}%`} />
             <StatCard label="Active Projects" value={summary.active_projects} />
             <StatCard label="Total Pipeline Value" value={fmt(summary.total_project_value)} />
@@ -236,6 +315,43 @@ export default function AnalyticsPage() {
               </ResponsiveContainer>
             </div>
           </section>
+        </div>
+
+        {/* ── Conversion Funnel + Revenue by Phase ── */}
+        <div className={styles.row2}>
+          {conversion_funnel.length > 0 && (
+            <section className={styles.section}>
+              <h2 className={styles.sectionTitle}>Conversion Funnel</h2>
+              <div className={styles.chartCard}>
+                <ResponsiveContainer width="100%" height={280}>
+                  <BarChart data={conversion_funnel} layout="vertical" margin={{ left: 80, right: 20 }}>
+                    <CartesianGrid stroke="#f0f0f0" horizontal={false} />
+                    <XAxis type="number" tick={{ fontSize: 11, fill: "#999" }} axisLine={false} tickLine={false} allowDecimals={false} />
+                    <YAxis dataKey="stage" type="category" tick={{ fontSize: 11, fill: "#555" }} axisLine={false} tickLine={false} width={75} />
+                    <Tooltip content={<ChartTooltip />} />
+                    <Bar dataKey="leads" name="Leads" radius={[0, 4, 4, 0]} fill="#c9a84c" />
+                  </BarChart>
+                </ResponsiveContainer>
+              </div>
+            </section>
+          )}
+
+          {revenue_by_phase.length > 0 && (
+            <section className={styles.section}>
+              <h2 className={styles.sectionTitle}>Revenue by Project Phase</h2>
+              <div className={styles.chartCard}>
+                <ResponsiveContainer width="100%" height={280}>
+                  <BarChart data={revenue_by_phase} margin={{ top: 10, right: 10, left: 0, bottom: 40 }}>
+                    <CartesianGrid stroke="#f0f0f0" vertical={false} />
+                    <XAxis dataKey="phase" tick={{ fontSize: 10, fill: "#999" }} axisLine={false} tickLine={false} angle={-35} textAnchor="end" interval={0} />
+                    <YAxis tick={{ fontSize: 11, fill: "#999" }} axisLine={false} tickLine={false} tickFormatter={(v) => `₹${(v / 100000).toFixed(0)}L`} />
+                    <Tooltip content={<ChartTooltip />} formatter={(v) => fmt(v as number)} />
+                    <Bar dataKey="value" name="Revenue" radius={[4, 4, 0, 0]} fill="#333333" />
+                  </BarChart>
+                </ResponsiveContainer>
+              </div>
+            </section>
+          )}
         </div>
 
       </main>

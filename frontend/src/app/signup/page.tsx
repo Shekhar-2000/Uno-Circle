@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState, useEffect, Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -127,7 +127,7 @@ function SignupForm() {
 
       {invitation && (
         <div className={styles.welcomeSection}>
-          <span className={styles.welcomeLabel}>Welcome to Uno Suite</span>
+          <span className={styles.welcomeLabel}>Welcome to Uno Circle</span>
           <h2 className={styles.clientName}>{invitation.client_name}</h2>
           <p className={styles.projectName}>{invitation.project_name}</p>
         </div>

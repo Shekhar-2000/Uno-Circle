@@ -1,5 +1,5 @@
-"""
-Mailer Service — Uno Suite CRM
+﻿"""
+Mailer Service — Uno Circle CRM
 Sends branded HTML emails with the Value Drop PDF attachment.
 """
 import os
@@ -23,7 +23,7 @@ def send_value_drop_email(lead) -> bool:
     if not lead.email:
         return False
 
-    subject = f"Welcome to Uno Suite — Your Exclusive 2026 Interior Designs Guide"
+    subject = f"Welcome to Uno Circle — Your Exclusive 2026 Interior Designs Guide"
 
     # Build HTML body
     context = {

@@ -1,5 +1,5 @@
-"""
-Deal Won Handshake — Uno Suite CRM
+﻿"""
+Deal Won Handshake — Uno Circle CRM
 Automates the transition from Lead ➜ Active Project when a deal is won.
 """
 import logging

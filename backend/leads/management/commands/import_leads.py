@@ -1,4 +1,4 @@
-import csv
+﻿import csv
 import io
 import re
 import urllib.request
@@ -57,7 +57,7 @@ def parse_date(month_str, day_str, year=2026):
 
 
 class Command(BaseCommand):
-    help = "Import leads from the Uno Suite Google Sheet into the CRM database."
+    help = "Import leads from the Uno Circle Google Sheet into the CRM database."
 
     def handle(self, *args, **options):
         self.stdout.write("Fetching sheet...")

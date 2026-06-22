@@ -1,6 +1,6 @@
 from django.contrib import admin
 from django.utils.html import format_html
-from .models import Project, ProjectPhase, Document, PaymentMilestone, PortalInvitation
+from .models import Project, ProjectPhase, Document, PaymentMilestone, PortalInvitation, Task, DailyUpdate, DailyPhoto, InspectionItem
 
 
 # ─── Inlines ──────────────────────────────────────────────────────────────────
@@ -99,7 +99,7 @@ class ProjectAdmin(admin.ModelAdmin):
 
     def total_value_display(self, obj):
         return format_html(
-            '<strong style="color:#c9a84c;">₹{:,.0f}</strong>', obj.total_value
+            '<strong style="color:#c9a84c;">₹{}</strong>', "{:,.0f}".format(obj.total_value)
         )
     total_value_display.short_description = 'Value'
 
@@ -107,12 +107,12 @@ class ProjectAdmin(admin.ModelAdmin):
         try:
             invite = obj.invitation
             if invite.is_used:
-                return format_html('<span style="color:#10b981;font-weight:600;">✓ Active</span>')
+                return format_html('<span style="color:#10b981;font-weight:600;">{}</span>', '✓ Active')
             if invite.is_expired():
-                return format_html('<span style="color:#ef4444;font-weight:600;">⚠ Expired</span>')
-            return format_html('<span style="color:#3b82f6;font-weight:600;">○ Pending</span>')
+                return format_html('<span style="color:#ef4444;font-weight:600;">{}</span>', '⚠ Expired')
+            return format_html('<span style="color:#3b82f6;font-weight:600;">{}</span>', '○ Pending')
         except:
-            return format_html('<span style="color:#6b7280;">No Invite</span>')
+            return format_html('<span style="color:#6b7280;">{}</span>', 'No Invite')
     invitation_status.short_description = 'Portal Signup'
 
 
@@ -136,7 +136,7 @@ class PaymentMilestoneAdmin(admin.ModelAdmin):
     raw_id_fields = ['project']
 
     def amount_display(self, obj):
-        return format_html('<strong>₹{:,.0f}</strong>', obj.amount)
+        return format_html('<strong>₹{}</strong>', "{:,.0f}".format(obj.amount))
     amount_display.short_description = 'Amount'
 
     def status_badge(self, obj):
@@ -162,3 +162,86 @@ class PortalInvitationAdmin(admin.ModelAdmin):
         return obj.is_expired()
     is_expired_display.boolean = True
     is_expired_display.short_description = 'Expired?'
+
+
+# ─── Task Admin ───────────────────────────────────────────────────────────────
+
+@admin.register(Task)
+class TaskAdmin(admin.ModelAdmin):
+    list_display = ['title', 'milestone', 'assigned_to', 'status_badge', 'due_date', 'is_overdue_display', 'created_at']
+    list_filter = ['status', 'due_date', 'milestone__project']
+    search_fields = ['title', 'milestone__phase_name', 'milestone__project__project_name']
+    raw_id_fields = ['milestone', 'assigned_to', 'created_by']
+    readonly_fields = ['created_at', 'updated_at']
+
+    def status_badge(self, obj):
+        colors = {
+            'TODO': '#6b7280',
+            'IN_PROGRESS': '#3b82f6',
+            'BLOCKED': '#ef4444',
+            'DONE': '#10b981',
+        }
+        color = colors.get(obj.status, '#6b7280')
+        return format_html(
+            '<span style="background:{};color:#fff;padding:2px 8px;border-radius:10px;'
+            'font-size:11px;font-weight:600;">{}</span>',
+            color, obj.get_status_display()
+        )
+    status_badge.short_description = 'Status'
+
+    def is_overdue_display(self, obj):
+        return obj.is_overdue
+    is_overdue_display.boolean = True
+    is_overdue_display.short_description = 'Overdue?'
+
+
+# ─── Daily Update Admin ───────────────────────────────────────────────────────
+
+class DailyPhotoInline(admin.TabularInline):
+    model = DailyPhoto
+    extra = 0
+    fields = ['image', 'caption', 'uploaded_at']
+    readonly_fields = ['uploaded_at']
+
+
+@admin.register(DailyUpdate)
+class DailyUpdateAdmin(admin.ModelAdmin):
+    list_display = ['project', 'date', 'engineer', 'worker_count', 'created_at']
+    list_filter = ['date', 'project']
+    search_fields = ['project__project_name', 'engineer__username', 'work_done']
+    raw_id_fields = ['project', 'engineer']
+    readonly_fields = ['created_at']
+    inlines = [DailyPhotoInline]
+
+
+@admin.register(DailyPhoto)
+class DailyPhotoAdmin(admin.ModelAdmin):
+    list_display = ['update', 'caption', 'uploaded_at']
+    raw_id_fields = ['update']
+    readonly_fields = ['uploaded_at']
+
+
+# ─── Inspection Item Admin ────────────────────────────────────────────────────
+
+@admin.register(InspectionItem)
+class InspectionItemAdmin(admin.ModelAdmin):
+    list_display = ['title', 'project', 'category', 'status_badge', 'checked_by', 'checked_at']
+    list_filter = ['status', 'category', 'project']
+    search_fields = ['title', 'project__project_name']
+    raw_id_fields = ['project', 'phase', 'checked_by']
+    readonly_fields = ['created_at', 'checked_at']
+
+    def status_badge(self, obj):
+        colors = {
+            'PENDING': '#6b7280',
+            'PASS': '#10b981',
+            'FAIL': '#ef4444',
+            'NA': '#9ca3af',
+        }
+        color = colors.get(obj.status, '#6b7280')
+        return format_html(
+            '<span style="background:{};color:#fff;padding:2px 8px;border-radius:10px;'
+            'font-size:11px;font-weight:600;">{}</span>',
+            color, obj.get_status_display()
+        )
+    status_badge.short_description = 'Status'

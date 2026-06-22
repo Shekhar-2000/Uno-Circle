@@ -1,16 +1,92 @@
-/* ─── Dashboard Layout ────────────────────────────────────────────────────── */
-.dashboard {
+/* ─── Dashboard Layout (Unified Sidebar) ──────────────────────────────────── */
+.layout {
+  display: block;
   min-height: 100vh;
-  background: var(--color-surface);
+  background: #fafafa;
+}
+
+.sidebar {
+  width: 256px;
+  flex-shrink: 0;
+  background: var(--color-surface-container-lowest, #ffffff);
+  border-right: 1px solid var(--color-outline-variant, #eaeaea);
+  display: flex;
+  flex-direction: column;
+  box-shadow: 2px 0 8px rgba(0,0,0,0.02);
+  z-index: 50;
+}
+
+.sidebarHeader {
+  padding: 32px 24px;
+  border-bottom: 1px solid var(--color-outline-variant, #eaeaea);
+}
+
+.sidebarLogo {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 500;
+  color: var(--color-text-primary);
+  letter-spacing: -0.02em;
+}
+
+.sidebarNav {
+  flex: 1;
+  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow-y: auto;
+}
+
+.sidebarItem {
+  display: flex;
+  align-items: center;
+  padding: 12px 16px;
+  border-radius: 8px;
+  color: var(--color-text-secondary);
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  transition: all 0.2s ease;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  width: 100%;
+  text-align: left;
+}
+
+.sidebarItem:hover {
+  background: rgba(51, 51, 51, 0.04);
+  color: var(--color-text-primary);
+}
+
+.sidebarItemActive {
+  background: rgba(193, 136, 74, 0.1);
+  color: var(--color-accent);
+  border-left: 3px solid var(--color-accent);
+}
+
+.sidebarFooter {
+  padding: 24px;
+  border-top: 1px solid var(--color-outline-variant, #eaeaea);
+  background: rgba(0,0,0,0.01);
+}
+
+.mainContent {
+  margin-left: 220px;
+  min-height: 100vh;
+  position: relative;
+  background: #fafafa;
 }
 
 .dashboardInner {
-  max-width: 1520px;
+  max-width: 1200px;
   margin: 0 auto;
-  padding: 88px 32px 60px;
+  padding: 48px 32px 60px;
   display: flex;
   flex-direction: column;
-  gap: 28px;
+  gap: 48px;
 }
 
 /* ─── Header ─────────────────────────────────────────────────────────────── */
@@ -18,15 +94,16 @@
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  padding-bottom: 4px;
+  padding-bottom: 24px;
 }
 
 .dashTitle {
   font-family: var(--font-display);
-  font-size: 2.2rem;
+  font-size: 3rem;
   font-weight: 300;
   color: var(--color-text-primary);
-  margin: 8px 0 0;
+  margin: 12px 0 0;
+  letter-spacing: -0.02em;
 }
 
 .navRight {
@@ -35,11 +112,194 @@
   align-items: center;
 }
 
-/* ─── Stats Grid ──────────────────────────────────────────────────────────── */
 .statsGrid {
   display: grid;
-  grid-template-columns: repeat(6, 1fr);
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.statsHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 16px;
+}
+
+.statsHeaderLabel {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+
+.statsValueHuge {
+  font-family: var(--font-display);
+  font-size: 56px;
+  font-weight: 300;
+  line-height: 1;
+}
+
+.statsFooter {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--color-outline-variant, #eaeaea);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--color-text-secondary);
+}
+
+.statsDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-accent);
+}
+
+/* ─── Interactive Agent Cards (Team Performance) ─────────────── */
+.agentGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 24px;
+  margin-top: 24px;
+}
+
+.agentCard {
+  position: relative;
+  background: var(--color-surface, #ffffff);
+  border: 1px solid var(--color-outline, #e0e0e0);
+  border-radius: 12px;
+  padding: 24px;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+}
+
+.agentCard:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+}
+
+.agentCardFeatured {
+  border: 2px solid rgba(245, 158, 11, 0.3);
+}
+
+.agentTopBadge {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: rgba(245, 158, 11, 0.1);
+  color: #f59e0b;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.agentHeader {
+  display: flex;
+  align-items: center;
   gap: 16px;
+  margin-bottom: 32px;
+}
+
+.agentAvatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border: 1px solid var(--color-outline, #e0e0e0);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-surface-container, #f1edec);
+  font-size: 24px;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+}
+
+.agentRingsRow {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  margin-bottom: 32px;
+}
+
+.ringContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.ringWrapper {
+  position: relative;
+  width: 80px;
+  height: 80px;
+}
+
+.ringCircle {
+  transition: stroke-dashoffset 0.5s ease-out;
+  transform: rotate(-90deg);
+  transform-origin: 50% 50%;
+}
+
+.ringText {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--color-text-primary);
+}
+
+.ringLabel {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  color: var(--color-text-secondary);
+  text-transform: uppercase;
+}
+
+.hoverContentWrapper {
+  overflow: hidden;
+  max-height: 0;
+  transition: max-height 0.4s ease-in-out;
+}
+
+.agentCard:hover .hoverContentWrapper {
+  max-height: 160px;
+}
+
+.hoverContent {
+  padding-top: 16px;
+  border-top: 1px solid var(--color-outline-variant, #eaeaea);
+  display: flex;
+  justify-content: space-between;
+}
+
+.hoverStat {
+  text-align: center;
+}
+
+.hoverLabel {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--color-text-secondary);
+  text-transform: uppercase;
+}
+
+.hoverValue {
+  font-family: var(--font-display);
+  font-size: 24px;
+  color: var(--color-text-primary);
+  margin-top: 4px;
 }
 
 /* ─── Filters ─────────────────────────────────────────────────────────────── */
@@ -58,10 +318,11 @@
 /* ─── Table ───────────────────────────────────────────────────────────────── */
 .tableWrapper {
   background: var(--color-bg);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
+  border: 1px solid var(--color-outline-variant, #eaeaea);
+  border-radius: var(--radius-lg);
   overflow: hidden;
   overflow-x: auto;
+  box-shadow: var(--shadow-card);
 }
 
 .tableRow {
@@ -74,16 +335,34 @@
   border: none;
   color: var(--color-text-primary);
   font-family: var(--font-body);
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 500;
   cursor: pointer;
   padding: 0;
   text-align: left;
   transition: color var(--transition-fast);
+  display: block;
+  white-space: normal;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  min-width: 140px;
+  line-height: 1.4;
 }
 
 .leadNameBtn:hover {
   color: var(--color-accent);
+  text-decoration: underline;
+}
+
+/* Ensure leads table first column has adequate width */
+#leads-table tbody td:first-child {
+  min-width: 160px;
+  padding: 12px 12px !important;
+  vertical-align: middle;
+}
+
+#leads-table thead th:first-child {
+  min-width: 160px;
 }
 
 .contactCell {
@@ -460,8 +739,7 @@
 .tabHeader {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  width: 100%;
+  gap: 24px;
 }
 
 .tabs {
@@ -562,6 +840,32 @@
   font-size: 14px;
 }
 
+/* ─── Add Lead Modal ──────────────────────────────────────────────────────── */
+.addLeadField {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.addLeadRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.addLeadLabel {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+
+.addLeadError {
+  font-size: 12px;
+  color: #dc2626;
+}
+
 /* ─── Invitation Box ───────────────────────────────────────────────────────── */
 .invitationBox {
   background: #fdfaf3;
@@ -599,4 +903,1906 @@
 
 .invitationLinkInput:focus {
   border-color: var(--color-accent);
+}
+
+/* ─── View Toggle ──────────────────────────────────────────────────────────── */
+.viewToggle {
+  display: flex;
+  border: 1px solid var(--color-border, #e5e5e5);
+  border-radius: 7px;
+  overflow: hidden;
+}
+.viewToggleBtn {
+  background: transparent;
+  border: none;
+  padding: 5px 12px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-text-secondary, #888);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.viewToggleBtn:hover { background: var(--color-bg, #f5f5f3); }
+.viewToggleActive {
+  background: #111 !important;
+  color: #fff !important;
+}
+
+/* ─── Kanban Board ─────────────────────────────────────────────────────────── */
+.kanbanBoard {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  padding-bottom: 24px;
+  min-height: 520px;
+  align-items: flex-start;
+}
+.kanbanCol {
+  flex: 0 0 220px;
+  background: var(--color-bg, #f9f9f7);
+  border: 1px solid var(--color-border, #e5e5e5);
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  transition: background 0.15s, border-color 0.15s;
+}
+.kanbanColOver {
+  background: rgba(59, 130, 246, 0.06);
+  border-color: #3b82f6;
+}
+.kanbanColHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  border-top: 3px solid transparent;
+  border-radius: 10px 10px 0 0;
+}
+.kanbanColTitle {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--color-text, #111);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.kanbanColCount {
+  font-size: 11px;
+  font-weight: 700;
+  color: #fff;
+  padding: 1px 7px;
+  border-radius: 20px;
+  min-width: 20px;
+  text-align: center;
+}
+.kanbanCards {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px;
+  flex: 1;
+  min-height: 60px;
+}
+.kanbanCard {
+  background: #fff;
+  border: 1px solid var(--color-border, #e5e5e5);
+  border-radius: 8px;
+  padding: 10px 12px;
+  cursor: grab;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: box-shadow 0.15s, opacity 0.15s;
+  user-select: none;
+}
+.kanbanCard:hover {
+  box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+}
+.kanbanCardDragging {
+  opacity: 0.4;
+  cursor: grabbing;
+}
+.kanbanCardName {
+  font-size: 13px;
+  font-weight: 600;
+  color: #111;
+  line-height: 1.3;
+}
+.kanbanCardPhone {
+  font-size: 11px;
+  color: #888;
+}
+.kanbanCardBudget {
+  font-size: 11px;
+  font-weight: 600;
+  color: #10b981;
+}
+.kanbanCardAssignee {
+  font-size: 11px;
+  color: #6b7280;
+}
+.kanbanCardFollowup {
+  font-size: 11px;
+  color: #f59e0b;
+}
+.kanbanCardSource {
+  font-size: 10px;
+  color: #bbb;
+  margin-top: 2px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+.kanbanEmpty {
+  font-size: 11px;
+  color: #ccc;
+  text-align: center;
+  padding: 20px 0;
+  border: 1.5px dashed #e5e5e5;
+  border-radius: 6px;
+}
+
+/* ─── Project Cards Grid ───────────────────────────────────────────────────── */
+.projectGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+.projectCard {
+  background: var(--color-surface, #ffffff);
+  border: 1px solid var(--color-outline-variant, #eaeaea);
+  border-radius: var(--radius-md);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  box-shadow: var(--shadow-card);
+  transition: all 200ms ease;
+}
+
+.projectCard:hover {
+  border-color: var(--color-accent);
+  box-shadow: var(--shadow-elevated);
+  transform: translateY(-2px);
+}
+
+.projectCardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.projectCardName {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  margin: 0;
+}
+
+.projectCardClient {
+  font-size: 12px;
+  color: var(--color-text-muted);
+  margin: 2px 0 0;
+}
+
+.projectCardMeta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.projectCardValue {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+
+.projectCardMilestones {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.projectCardBtn {
+  width: 100%;
+  margin-top: 4px;
+}
+
+/* ─── Completion Bar ───────────────────────────────────────────────────────── */
+.completionRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.completionLabel {
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+
+.completionPct {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+
+.completionBar {
+  width: 100%;
+  height: 6px;
+  background: #f0f0f0;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.completionFill {
+  height: 100%;
+  background: var(--color-gold, #c9a84c);
+  border-radius: 4px;
+  transition: width 0.4s ease;
+}
+
+/* ─── Milestone Dots (card) ────────────────────────────────────────────────── */
+.milestoneDot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #e5e5e5;
+  border: 2px solid #ddd;
+}
+.milestoneDone    { background: #10b981; border-color: #10b981; }
+.milestoneActive  { background: #3b82f6; border-color: #3b82f6; }
+.milestoneDelayed { background: #ef4444; border-color: #ef4444; }
+
+/* ─── Delayed Badge ────────────────────────────────────────────────────────── */
+.delayedBadge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 10px;
+  background: #fef2f2;
+  color: #ef4444;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* ─── Drawer Wide ──────────────────────────────────────────────────────────── */
+.drawerWide { width: min(780px, 95vw); }
+
+/* ─── Drawer Tabs ──────────────────────────────────────────────────────────── */
+.drawerTabs {
+  display: flex;
+  border-bottom: 1px solid var(--color-border, #e5e5e5);
+  padding: 0 24px;
+  gap: 0;
+}
+
+.drawerTab {
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  padding: 12px 18px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  transition: all 0.15s;
+  margin-bottom: -1px;
+}
+
+.drawerTab:hover { color: var(--color-text-primary); }
+
+.drawerTabActive {
+  color: var(--color-text-primary);
+  border-bottom-color: var(--color-gold, #c9a84c);
+  font-weight: 600;
+}
+
+/* ─── Milestone List (Overview) ────────────────────────────────────────────── */
+.milestoneList { display: flex; flex-direction: column; gap: 10px; }
+
+.milestoneRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: #fafafa;
+  border: 1px solid #f0f0f0;
+}
+
+.milestoneRowDelayed {
+  background: #fff5f5;
+  border-color: #fecaca;
+}
+
+.milestoneRowLeft {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.milestoneStatusDot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #e5e5e5;
+  flex-shrink: 0;
+}
+
+.milestoneName {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-text-primary);
+}
+
+.delayedTag {
+  font-size: 10px;
+  font-weight: 700;
+  color: #ef4444;
+  letter-spacing: 0.5px;
+}
+
+.milestoneRowRight {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.milestonePct {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--color-text-secondary);
+  min-width: 32px;
+  text-align: right;
+}
+
+.miniBar {
+  width: 80px;
+  height: 6px;
+  background: #efefef;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+/* ─── Task Board ───────────────────────────────────────────────────────────── */
+.taskBoard {
+  display: flex;
+  gap: 20px;
+  min-height: 500px;
+  align-items: flex-start;
+  overflow-x: auto;
+  padding: 4px;
+}
+
+.taskCol {
+  flex: 0 0 280px;
+  background: #f9f9f7;
+  border: 1px solid #ebebeb;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.taskColTitle {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #666;
+  padding: 14px 16px;
+  border-bottom: 2px solid #e5e5e5;
+  background: #ffffff;
+  margin: 0;
+}
+
+.taskColHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 14px;
+  border-bottom: 2px solid;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.taskColCount {
+  background: rgba(0,0,0,0.08);
+  border-radius: 10px;
+  padding: 1px 7px;
+  font-size: 11px;
+}
+
+.taskColBody {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  flex: 1;
+  overflow-y: auto;
+}
+
+.taskCard {
+  background: #ffffff;
+  border: 1px solid #e0e0e0;
+  border-radius: 10px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: all 0.2s ease;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.taskCard:hover {
+  border-color: #d0d0d0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transform: translateY(-2px);
+}
+
+.taskCardOverdue { border-color: #fca5a5; background: #fff5f5; }
+
+.taskCardTitle {
+  font-size: 13px;
+  font-weight: 600;
+  color: #111111;
+  margin: 0;
+  line-height: 1.4;
+  word-break: break-word;
+}
+
+.taskCardMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  font-size: 12px;
+  color: #666666;
+}
+
+.taskAssignee {
+  font-size: 11px;
+  background: #f0f0f0;
+  border-radius: 10px;
+  padding: 1px 7px;
+  color: #555;
+}
+
+.taskDue { font-size: 11px; color: #888; }
+.taskDueOverdue { font-size: 11px; color: #ef4444; font-weight: 600; }
+
+.overdueBadge {
+  font-size: 10px;
+  font-weight: 700;
+  color: #ef4444;
+  background: #fef2f2;
+  border-radius: 8px;
+  padding: 1px 6px;
+}
+
+.taskCardActions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 4px;
+}
+
+.taskMilestoneName {
+  font-size: 10px;
+  color: #aaa;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.taskStatusSelect {
+  font-size: 11px;
+  font-weight: 500;
+  border: 1.5px solid #d5d5d5;
+  border-radius: 6px;
+  padding: 5px 8px;
+  background: #ffffff;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  color: #555555;
+}
+
+.taskStatusSelect:hover {
+  border-color: #c9a84c;
+  box-shadow: 0 2px 6px rgba(201, 168, 76, 0.15);
+}
+
+.taskStatusSelect:focus {
+  outline: none;
+  border-color: #c9a84c;
+  box-shadow: 0 0 0 3px rgba(201, 168, 76, 0.1);
+}
+
+.addTaskBtn {
+  width: 100%;
+  background: none;
+  border: 1.5px dashed #d1d5db;
+  border-radius: 8px;
+  padding: 8px;
+  font-size: 12px;
+  color: #9ca3af;
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.15s;
+  margin-top: 2px;
+}
+.addTaskBtn:hover { border-color: var(--color-gold); color: var(--color-gold); }
+
+.taskAddForm {
+  background: #fff;
+  border: 1px solid #e5e5e5;
+  border-radius: 8px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.taskAddMilestone {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--color-gold);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin: 0;
+}
+
+/* ─── Daily Update Form & Cards ────────────────────────────────────────────── */
+.updateForm {
+  background: #fafafa;
+  border: 1px solid #ebebeb;
+  border-radius: 10px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.updateCard {
+  background: #fff;
+  border: 1px solid #ebebeb;
+  border-radius: 10px;
+  padding: 16px;
+  margin-bottom: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.updateCardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.updateDate {
+  font-size: 14px;
+  color: var(--color-text-primary);
+}
+
+.updateMeta {
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+
+.updateText {
+  font-size: 13px;
+  color: var(--color-text-secondary);
+  margin: 0;
+  line-height: 1.5;
+}
+
+.updateIssues {
+  font-size: 12px;
+  color: #dc2626;
+  background: #fef2f2;
+  border-radius: 6px;
+  padding: 6px 10px;
+  margin: 0;
+}
+
+.photoGrid {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+
+.photoThumb {
+  width: 72px;
+  height: 72px;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 1px solid #e5e5e5;
+  transition: opacity 0.15s;
+}
+.photoThumb:hover { opacity: 0.85; }
+
+.photoUploadLabel {
+  display: inline-block;
+  padding: 8px 14px;
+  border: 1.5px dashed #d1d5db;
+  border-radius: 8px;
+  font-size: 13px;
+  color: #6b7280;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.photoUploadLabel:hover { border-color: var(--color-gold); color: var(--color-gold); }
+
+.photoCount {
+  font-size: 12px;
+  color: var(--color-text-muted);
+  margin: 0;
+}
+
+.docTitle {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-text-primary);
+  margin: 0 0 2px;
+}
+
+/* ─── Document Folders ──────────────────────────────────────────────────────── */
+.docFolderList {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.docFolder {
+  border: 1px solid #ebebeb;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.docFolderHeader {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  background: #fafafa;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.12s;
+}
+.docFolderHeader:hover { background: #f3f3f0; }
+
+.docFolderIcon { font-size: 16px; flex-shrink: 0; }
+
+.docFolderName {
+  flex: 1;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.docFolderCount {
+  font-size: 11px;
+  font-weight: 700;
+  background: var(--color-gold, #c9a84c);
+  color: #fff;
+  border-radius: 10px;
+  padding: 1px 8px;
+}
+
+.docFolderChevron {
+  font-size: 12px;
+  color: var(--color-text-muted);
+  flex-shrink: 0;
+}
+
+.docFolderBody {
+  border-top: 1px solid #ebebeb;
+  background: #fff;
+  padding: 8px 0;
+}
+
+.docFolderItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 16px;
+  transition: background 0.1s;
+}
+.docFolderItem:hover { background: #fafafa; }
+
+.docFolderEmpty {
+  font-size: 12px;
+  color: var(--color-text-muted);
+  padding: 10px 16px;
+  margin: 0;
+  font-style: italic;
+}
+
+/* ─── Document Upload Form ──────────────────────────────────────────────────── */
+.docUploadForm {
+  background: #fafafa;
+  border: 1px solid #ebebeb;
+  border-radius: 10px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.filePickerLabel {
+  display: block;
+  padding: 10px 14px;
+  border: 1.5px dashed #d1d5db;
+  border-radius: 8px;
+  font-size: 13px;
+  color: #6b7280;
+  cursor: pointer;
+  transition: all 0.15s;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.filePickerLabel:hover { border-color: var(--color-gold); color: var(--color-gold); }
+
+/* ─── Team Performance Dashboard ────────────────────────────────────────────── */
+.rangeToggle {
+  display: flex;
+  gap: 8px;
+  padding-bottom: 12px;
+}
+
+.activeRangeBtn {
+  background: var(--color-gold, #c9a84c) !important;
+  color: #fff !important;
+  border-color: var(--color-gold, #c9a84c) !important;
+}
+
+.perfTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.perfTable thead {
+  background: #fafafa;
+  border-bottom: 1px solid #ebebeb;
+}
+
+.perfTable th {
+  padding: 12px 16px;
+  text-align: left;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  white-space: nowrap;
+}
+
+.perfTable td {
+  padding: 12px 16px;
+  border-bottom: 1px solid #ebebeb;
+  color: var(--color-text-primary);
+}
+
+.perfTable tbody tr:hover {
+  background: #f9f9f9;
+}
+
+.perfRoleTag {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 600;
+  background: #e8e4d9;
+  color: #5a4a3a;
+}
+
+.convRate {
+  font-weight: 600;
+}
+
+.convRateGood {
+  color: #10b981;
+}
+
+.convRateWarn {
+  color: #f59e0b;
+}
+
+.convRatePoor {
+  color: #ef4444;
+}
+
+.chartsRow {
+  display: grid;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.chartsRow3 {
+  grid-template-columns: 2fr 1.5fr 1.5fr;
+}
+
+.chartsRow2 {
+  grid-template-columns: 1fr 1fr;
+}
+
+.chartCard {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  padding: 20px;
+}
+
+.chartTitle {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  margin: 0 0 16px;
+}
+
+/* ─── Member Detail Report ───────────────────────────────────────────────── */
+.memberSummaryCard {
+  background: linear-gradient(135deg, #fafafa 0%, #f3f1eb 100%);
+  border: 1px solid #e8e4d9;
+  border-radius: 16px;
+  padding: 28px;
+  margin-bottom: 32px;
+}
+
+.memberHeader {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 24px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #e0dcd1;
+}
+
+.summaryGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+}
+
+.summaryCard {
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  padding: 16px;
+  text-align: center;
+  transition: all var(--transition-fast);
+}
+
+.summaryCard:hover {
+  border-color: var(--color-accent);
+  box-shadow: 0 2px 8px rgba(201, 168, 76, 0.1);
+}
+
+.summaryLabel {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin: 0 0 8px;
+}
+
+.summaryValue {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  margin: 0 0 4px;
+}
+
+.summarySubtext {
+  font-size: 12px;
+  color: var(--color-text-muted);
+  margin: 0;
+}
+
+/* ─── Phase 2 Project Management UI ────────────────────────────────────────── */
+.completionWidget {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px dashed #ebebeb;
+}
+
+.progressBarBg {
+  width: 100%;
+  height: 8px;
+  background: #f0f0f0;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.progressBarFill {
+  height: 100%;
+  background: var(--color-gold, #c9a84c);
+  border-radius: 4px;
+  transition: width 0.5s ease;
+}
+
+.timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 8px 0;
+}
+
+.timelineItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.timelineMarker {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #e5e5e5;
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 1px #d1d5db;
+}
+
+.timelineMarker[data-status="COMPLETED"] { background: #10b981; box-shadow: 0 0 0 1px #10b981; }
+.timelineMarker[data-status="IN_PROGRESS"] { background: #3b82f6; box-shadow: 0 0 0 1px #3b82f6; }
+
+.timelineContent {
+  display: flex;
+  flex-direction: column;
+}
+
+.timelineContent strong {
+  font-size: 13px;
+  color: #111;
+}
+
+.timelineMeta {
+  font-size: 11px;
+  color: #6b7280;
+}
+
+.dailyUpdateForm {
+  background: #fafafa;
+  border: 1px solid #ebebeb;
+  border-radius: 8px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.formRow {
+  display: flex;
+  gap: 10px;
+}
+.formRow .input { flex: 1; }
+
+.updatesFeed {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.updateHeader {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+.updateHeader strong { font-size: 13px; color: #111; }
+.updateHeader span { font-size: 11px; color: #6b7280; }
+
+.updatePhotosGrid {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+
+.updatePhoto {
+  width: 64px;
+  height: 64px;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 1px solid #e5e5e5;
+}
+
+/* ─── Remarks / Comments ─────────────────────────────────────────────────────*/
+
+.remarkForm {
+  background: #fafafa;
+  border: 1px solid #ebebeb;
+  border-radius: 8px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.remarkInput {
+  padding: 10px 12px !important;
+  border: 1px solid #ddd !important;
+  border-radius: 6px !important;
+  font-size: 13px !important;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto !important;
+  min-height: 60px !important;
+  resize: vertical !important;
+}
+
+.remarkInput:focus {
+  border-color: #c9a84c !important;
+  outline: none !important;
+}
+
+.remarkList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.remarkItem {
+  background: #ffffff;
+  border: 1px solid #ebebeb;
+  border-left: 3px solid #c9a84c;
+  border-radius: 6px;
+  padding: 12px;
+}
+
+.remarkHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 8px;
+}
+
+.remarkUser {
+  font-size: 12px;
+  color: #111111;
+  font-weight: 600;
+}
+
+.remarkTime {
+  font-size: 11px;
+  color: #999999;
+}
+
+.remarkText {
+  font-size: 13px;
+  color: #333333;
+  line-height: 1.5;
+  margin: 0;
+  word-break: break-word;
+}
+
+.remarkLoading,
+.remarkEmpty {
+  padding: 16px;
+  text-align: center;
+  color: #999999;
+  font-size: 13px;
+}
+
+/* ─── Gantt Chart (Timeline) ───────────────────────────────────────────────────── */
+.ganttContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.ganttAxis {
+  display: flex;
+  gap: 0;
+  padding: 0 140px 0 0;
+  align-items: flex-end;
+  margin-bottom: 8px;
+}
+
+.ganttAxisMark {
+  flex: 1;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  text-align: center;
+  padding-bottom: 4px;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.ganttRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+}
+
+.ganttLabel {
+  width: 140px;
+  flex-shrink: 0;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-text-primary);
+}
+
+.ganttTrack {
+  flex: 1;
+  position: relative;
+  height: 24px;
+  background: #f9f9f9;
+  border-radius: 4px;
+  border: 1px solid #ebebeb;
+}
+
+.ganttBarPlanned {
+  position: absolute;
+  height: 8px;
+  background: #d1d5db;
+  border-radius: 2px;
+  top: 8px;
+}
+
+.ganttBarActual {
+  position: absolute;
+  height: 16px;
+  background: var(--color-gold, #c9a84c);
+  border-radius: 2px;
+  top: 4px;
+  transition: background 0.2s;
+}
+
+.ganttBarActual[data-status="COMPLETED"] {
+  background: #10b981;
+}
+
+.ganttBarActual[data-status="IN_PROGRESS"] {
+  background: #3b82f6;
+}
+
+.ganttBarActual[data-status="ON_HOLD"] {
+  background: #f59e0b;
+}
+
+.ganttBarActual[data-status="CANCELLED"] {
+  background: #ef4444;
+}
+
+.ganttPct {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  transform: translateY(-50%);
+  font-size: 9px;
+  font-weight: 700;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.3);
+  padding: 1px 4px;
+  border-radius: 2px;
+}
+
+/* ─── Health Dashboard ─────────────────────────────────────────────────────────── */
+.healthBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 24px;
+  border-radius: 12px;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.healthBadge[data-status="GREEN"] {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.healthBadge[data-status="YELLOW"] {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.healthBadge[data-status="RED"] {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.healthBadgeLabel {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.healthScore {
+  font-size: 22px;
+  font-weight: 700;
+  font-family: var(--font-display);
+  color: var(--color-text-primary);
+}
+
+.healthDimensions {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.healthCard {
+  background: #fafafa;
+  border: 1px solid #ebebeb;
+  border-left: 4px solid #d1d5db;
+  border-radius: 8px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.healthCard[data-status="GREEN"] {
+  border-left-color: #10b981;
+}
+
+.healthCard[data-status="YELLOW"] {
+  border-left-color: #f59e0b;
+}
+
+.healthCard[data-status="RED"] {
+  border-left-color: #ef4444;
+}
+
+.healthCardTitle {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  margin: 0;
+}
+
+.healthCardLabel {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  margin: 0;
+}
+
+.healthCardValue {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+
+.healthCardDetail {
+  font-size: 12px;
+  color: var(--color-text-secondary);
+  line-height: 1.4;
+}
+
+.healthRingWrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.healthRing {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle 40px at center, white 100%, transparent 100%),
+    conic-gradient(
+      var(--color-gold, #c9a84c) 0,
+      var(--color-gold, #c9a84c) calc(var(--pct, 50) * 3.6deg),
+      #f0f0f0 calc(var(--pct, 50) * 3.6deg)
+    );
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.healthRingValue {
+  position: absolute;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  z-index: 1;
+}
+
+.healthRingSub {
+  position: absolute;
+  bottom: 24px;
+  font-size: 10px;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+  z-index: 1;
+}
+
+/* ─── Checklist Tab ────────────────────────────────────────────────────────────── */
+.checklistSummary {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 20px;
+  padding: 12px;
+  background: #fafafa;
+  border: 1px solid #ebebeb;
+  border-radius: 8px;
+}
+
+.progressBarBg {
+  width: 100%;
+  height: 8px;
+  background: #f0f0f0;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.checklistProgressRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.checklistProgressLabel {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.checklistProgressBar {
+  width: 100%;
+  height: 8px;
+  background: #f0f0f0;
+  border-radius: 4px;
+  overflow: hidden;
+  margin-top: 4px;
+}
+
+.checklistProgressFill {
+  height: 100%;
+  background: var(--color-gold, #c9a84c);
+  border-radius: 4px;
+  transition: width 0.4s ease;
+}
+
+.checklistFilters {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 20px;
+  padding: 14px;
+  background: #fafafa;
+  border: 1px solid #ebebeb;
+  border-radius: 8px;
+}
+
+.filterPillsRow {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.filterPill {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 14px;
+  border-radius: 16px;
+  border: 1px solid #d1d5db;
+  background: white;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.filterPill:hover {
+  border-color: var(--color-gold, #c9a84c);
+}
+
+.filterPillActive {
+  background: var(--color-gold, #c9a84c);
+  color: white;
+  border-color: var(--color-gold, #c9a84c);
+}
+
+.checklistItems {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.checklistRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 14px;
+  background: white;
+  border: 1px solid #ebebeb;
+  border-radius: 8px;
+  transition: all 0.2s;
+}
+
+.checklistRow[data-status="PENDING"] {
+  background: #fafafa;
+}
+
+.checklistRow[data-status="PASS"] {
+  background: #f0fdf4;
+  border-color: #d1fae5;
+}
+
+.checklistRow[data-status="FAIL"] {
+  background: #fef2f2;
+  border-color: #fecaca;
+}
+
+.checklistRow[data-status="NA"] {
+  background: #f5f5f5;
+}
+
+.checklistToggle {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid #d1d5db;
+  background: white;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  transition: all 0.2s;
+  margin-top: 1px;
+}
+
+.checklistToggle:hover {
+  border-color: var(--color-gold, #c9a84c);
+  box-shadow: 0 2px 6px rgba(201, 168, 76, 0.15);
+}
+
+.checklistToggle[data-status="PENDING"] {
+  color: #d1d5db;
+}
+
+.checklistToggle[data-status="PASS"] {
+  background: #10b981;
+  border-color: #10b981;
+  color: white;
+}
+
+.checklistToggle[data-status="FAIL"] {
+  background: #ef4444;
+  border-color: #ef4444;
+  color: white;
+}
+
+.checklistToggle[data-status="NA"] {
+  background: #9ca3af;
+  border-color: #9ca3af;
+  color: white;
+}
+
+.checklistContent {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.checklistRowContent {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.checklistRowTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.checklistRowHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.checklistItemTitle {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.checklistCategoryBadge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: #e5e7eb;
+  color: #374151;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.checklistPhasePill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 8px;
+  background: rgba(201, 168, 76, 0.15);
+  color: #875d1d;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.checklistNotes {
+  width: 100% !important;
+  padding: 8px 10px !important;
+  border: 1px solid #d1d5db !important;
+  border-radius: 6px !important;
+  font-size: 12px !important;
+  font-family: inherit !important;
+  resize: none !important;
+  min-height: 50px !important;
+  transition: border-color 0.2s !important;
+}
+
+.checklistNotes:focus {
+  outline: none !important;
+  border-color: var(--color-gold, #c9a84c) !important;
+  box-shadow: 0 0 0 3px rgba(201, 168, 76, 0.1) !important;
+}
+
+.checklistNotesArea {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 12px;
+  font-family: inherit;
+  resize: none;
+  min-height: 50px;
+  transition: border-color 0.2s;
+}
+
+.checklistNotesArea:focus {
+  outline: none;
+  border-color: var(--color-gold, #c9a84c);
+  box-shadow: 0 0 0 3px rgba(201, 168, 76, 0.1);
+}
+
+.checklistPhoto {
+  width: 120px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 1px solid #d1d5db;
+  transition: opacity 0.2s;
+}
+
+.checklistPhoto:hover {
+  opacity: 0.85;
+}
+
+.checklistTitle {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  margin-bottom: 12px;
+}
+
+.checklistAddSection {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid #ebebeb;
+}
+
+.checklistAddForm {
+  background: #fafafa;
+  border: 1px solid #ebebeb;
+  border-radius: 8px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.addItemForm {
+  background: #fafafa;
+  border: 1px solid #ebebeb;
+  border-radius: 8px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.addItemInput {
+  padding: 8px 12px !important;
+  border: 1px solid #d1d5db !important;
+  border-radius: 6px !important;
+  font-size: 13px !important;
+  transition: border-color 0.2s !important;
+}
+
+.addItemInput:focus {
+  outline: none !important;
+  border-color: var(--color-gold, #c9a84c) !important;
+  box-shadow: 0 0 0 3px rgba(201, 168, 76, 0.1) !important;
+}
+
+/* ─── Costs Tab ────────────────────────────────────────────────────────────────── */
+.costsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.costCard {
+  background: #fafafa;
+  border: 1px solid #ebebeb;
+  border-radius: 8px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.costCardLabel {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--color-text-muted);
+}
+
+.costCardValue {
+  font-size: 22px;
+  font-weight: 700;
+  font-family: var(--font-display);
+  color: var(--color-text-primary);
+}
+
+.costCardValue[data-type="paid"] {
+  color: #10b981;
+}
+
+.costCardValue[data-type="pending"] {
+  color: #f59e0b;
+}
+
+.costCardValue[data-type="overdue"] {
+  color: #ef4444;
+}
+
+.costsProgressSection {
+  margin-bottom: 24px;
+  padding: 16px;
+  background: #fafafa;
+  border: 1px solid #ebebeb;
+  border-radius: 8px;
+}
+
+.costsProgressLabel {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  margin-bottom: 8px;
+}
+
+.costsProgressWrap {
+  display: flex;
+  height: 16px;
+  background: #f0f0f0;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.progressBarFill {
+  height: 100%;
+  background: var(--color-gold, #c9a84c);
+  transition: width 0.5s ease;
+}
+
+.progressBarOverdue {
+  height: 100%;
+  background: #ef4444;
+  transition: width 0.5s ease;
+}
+
+.costsProgressText {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  margin-top: 6px;
+  color: var(--color-text-muted);
+}
+
+.nextMilestoneCard {
+  background: white;
+  border: 2px solid var(--color-gold, #c9a84c);
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 24px;
+}
+
+.nextMilestoneLabel {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--color-text-muted);
+  margin-bottom: 4px;
+}
+
+.nextMilestoneTitle {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  margin-bottom: 8px;
+}
+
+.nextMilestoneAmount {
+  font-size: 22px;
+  font-weight: 700;
+  font-family: var(--font-display);
+  color: var(--color-gold, #c9a84c);
+  margin-bottom: 4px;
+}
+
+.nextMilestoneDue {
+  font-size: 12px;
+  color: var(--color-text-secondary);
+}
+
+.costsPct {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.milestonesList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.milestoneItemCosts {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 14px;
+  background: white;
+  border: 1px solid #ebebeb;
+  border-radius: 8px;
+  transition: all 0.2s;
+}
+
+.milestoneItemCosts:hover {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.milestoneItemLeft {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+}
+
+.milestoneStatusDotCosts {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: #e5e5e5;
+}
+
+.milestoneStatusDotCosts[data-status="PAID"] {
+  background: #10b981;
+}
+
+.milestoneStatusDotCosts[data-status="PENDING"] {
+  background: #f59e0b;
+}
+
+.milestoneStatusDotCosts[data-status="OVERDUE"] {
+  background: #ef4444;
+}
+
+.milestoneDetailsLeft {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.milestoneTitleCosts {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.milestoneDateCosts {
+  font-size: 11px;
+  color: var(--color-text-muted);
+}
+
+.milestoneItemRight {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.milestoneAmountCosts {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  min-width: 70px;
+  text-align: right;
+}
+
+.markPaidBtn {
+  background: #10b981;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 6px 12px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.markPaidBtn:hover {
+  background: #059669;
+  box-shadow: 0 2px 6px rgba(16, 185, 129, 0.2);
+}
+
+.markPaidBtn:disabled {
+  background: #d1d5db;
+  cursor: not-allowed;
+}
+
+/* ─── Responsive PM Features ──────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .healthDimensions {
+    grid-template-columns: 1fr;
+  }
+
+  .costsGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .checklistRow {
+    flex-direction: column;
+  }
+
+  .checklistRowHeader {
+    flex-wrap: wrap;
+  }
+
+  .ganttRow {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .ganttTrack {
+    width: 100%;
+  }
 }
